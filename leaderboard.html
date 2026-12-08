@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DATA DETECTIVE · Leaderboard · الترتيب العام</title>
+<meta name="description" content="Data Detective global leaderboard · الترتيب العام للعبة محقق البيانات">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="preload" href="css/player-ui.css" as="style">
+<style>
+  html, body { margin: 0; background: #FFF9EF; color: #25213B; font-family: Cairo, Inter, system-ui, sans-serif; }
+  noscript { display: block; padding: 40px 20px; text-align: center; font-weight: 700; }
+</style>
+<script>
+  /* language: ?lang=ar|en, else the game's saved choice, else Arabic */
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang"), s = null;
+    try { s = localStorage.getItem("dd_lang"); } catch (e) {}
+    var l = q === "en" || q === "ar" ? q : s === "en" ? "en" : "ar";
+    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  })();
+</script>
+</head>
+<body>
+<noscript>This page needs JavaScript. · تحتاج هذه الصفحة إلى JavaScript.</noscript>
+<script src="js/player/isolate.js"></script>
+<script src="vendor/supabase/supabase.js"></script>
+<script src="js/player/config.js"></script>
+<script src="js/player/rules.js"></script>
+<script src="js/player/core.js"></script>
+<script src="js/player/views.js"></script>
+<script>window.DDPUI && DDPUI.page("board");</script>
+</body>
+</html>
