@@ -27,6 +27,9 @@ const files = [
   ["echarts/dist/echarts.min.js", "echarts/echarts.min.js"],
   ["echarts/LICENSE", "echarts/LICENSE"],
   ["echarts/NOTICE", "echarts/NOTICE"],
+  // Supabase JS client, UMD build (exposes window.supabase) — player identity + leaderboard
+  ["@supabase/supabase-js/dist/umd/supabase.js", "supabase/supabase.js"],
+  ["@supabase/supabase-js/LICENSE", "supabase/LICENSE"],
 ];
 
 for (const [from, to] of files) {
