@@ -1,0 +1,20 @@
+{
+  "name": "data-detective",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DATA DETECTIVE — interactive data analytics investigation game (single-file HTML + local presentation layer).",
+  "scripts": {
+    "vendor": "node scripts/copy-vendor.mjs",
+    "lottie": "node scripts/make-lottie.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "5.3.1",
+    "@fontsource/cairo": "5.3.1",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/special-elite": "5.3.0",
+    "@tsparticles/confetti": "4.6.0",
+    "echarts": "6.1.0",
+    "gsap": "3.15.1",
+    "lottie-web": "5.13.0"
+  }
+}

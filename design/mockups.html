@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Detective · Player experience — design mockups</title>
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<style>
+/* Design proposal only. Sample data. Not loaded by the game. */
+:root{
+  --ink:#25213B;--cream:#FFF9EF;--pu:#6C3FC5;--gold:#F2B84B;--em:#16A085;--co:#E85D75;--or:#F28C28;--pe:#5964E0;
+  --pu-d:color-mix(in srgb,#6C3FC5 86%,#25213B);
+  --line:color-mix(in srgb,#25213B 14%,#fff);--line2:color-mix(in srgb,#25213B 7%,#fff);
+  --mu:color-mix(in srgb,#25213B 64%,#fff);
+  --pu-t:color-mix(in srgb,#6C3FC5 10%,#fff);--em-t:color-mix(in srgb,#16A085 12%,#fff);--gold-t:color-mix(in srgb,#F2B84B 22%,#fff);--co-t:color-mix(in srgb,#E85D75 12%,#fff);
+  --sh:0 3px 0 #25213B;--amb:0 18px 32px -26px rgba(37,33,59,.55);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --f:Inter,Cairo,system-ui,sans-serif;
+}
+html[lang=ar]{--f:Cairo,Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 var(--f);color:var(--ink);background:var(--cream);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1' fill='%2325213B' fill-opacity='.07'/%3E%3C/svg%3E")}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+.disp{font-family:"Bebas Neue",Inter,sans-serif;letter-spacing:.04em;font-weight:400}
+html[lang=ar] .disp{font-family:Cairo,sans-serif;font-weight:800;letter-spacing:0}
+.stampf{font-family:"Special Elite",ui-monospace,monospace}
+html[lang=ar] .stampf{font-family:Cairo,sans-serif;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] .flip{transform:scaleX(-1)}
+
+/* ---------- review chrome (not part of the design) ---------- */
+.rv{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--ink);color:#fff}
+.rv b{font-size:12px;letter-spacing:.08em}
+.rv .note{font-size:12px;opacity:.8}
+.rv nav{display:flex;gap:6px;flex-wrap:wrap}
+.rv button{border:1.5px solid color-mix(in srgb,#fff 35%,transparent);background:transparent;color:#fff;border-radius:99px;padding:5px 14px;cursor:pointer;font-size:13px;font-weight:700}
+.rv button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.sample{display:inline-block;background:var(--gold);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:6px}
+
+/* ---------- shared components ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:var(--sh),var(--amb)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:12px;border:2px solid var(--ink);background:#fff;box-shadow:var(--sh);font-weight:800;cursor:pointer;transition:transform .15s var(--ease),box-shadow .15s var(--ease),background .15s}
+.btn:hover{background:var(--pu-t)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.pri{background:var(--pu);color:#fff}
+.btn.pri:hover{background:var(--pu-d)}
+.btn.ghost{border-color:transparent;box-shadow:none;background:transparent;color:var(--mu);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.btn.ghost:hover{color:var(--ink);background:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;border:2px solid var(--ink);background:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--pu);text-transform:uppercase}
+html[lang=ar] .eyebrow{letter-spacing:0}
+h1,h2,h3{margin:0;line-height:1.15}
+.mu{color:var(--mu)}
+.av{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none;color:var(--ink)}
+.meter{height:12px;border-radius:99px;border:2px solid var(--ink);background:var(--line2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--pu);border-inline-end:2px solid var(--ink)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--ink);text-decoration:none;padding:6px 4px}
+.back:hover{color:var(--pu)}
+.screen{display:none;animation:in .35s var(--ease)}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- 1 · ENTRY ---------- */
+.entry{display:grid;place-items:center;min-height:calc(100vh - 140px)}
+.file{position:relative;width:min(520px,100%);padding:34px 32px 26px;margin-top:26px}
+.file .tab{position:absolute;top:-26px;inset-inline-start:24px;height:28px;padding:0 16px;display:flex;align-items:center;background:var(--gold);border:2px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;font-size:12px;font-weight:800;letter-spacing:.1em}
+html[lang=ar] .file .tab{letter-spacing:0}
+.file .stamp{position:absolute;top:18px;inset-inline-end:18px;transform:rotate(-8deg);border:2.5px solid var(--co);color:var(--co);padding:3px 10px;border-radius:6px;font-size:13px;opacity:.85}
+.file h1{font-size:40px;margin:6px 0 6px}
+html[lang=ar] .file h1{font-size:30px}
+.field{margin:22px 0 6px}
+.field label{display:block;font-weight:800;margin-bottom:8px}
+.inp{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;background:#fff;min-height:52px;transition:box-shadow .15s}
+.inp:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 55%,transparent)}
+.inp input{flex:1;border:0;outline:0;background:transparent;font-size:17px;font-weight:700;min-width:0}
+.inp .cnt{font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+.hint{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-top:8px;min-height:20px}
+.hint.ok{color:var(--em)}.hint.bad{color:var(--co)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sugg button{border:1.5px dashed var(--ink);background:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.sugg button:hover{background:var(--pu-t);border-style:solid}
+.priv{display:flex;gap:12px;align-items:flex-start;margin:20px 0;padding:14px;border-radius:12px;background:var(--line2);border:1.5px solid var(--line);font-size:13.5px}
+.priv input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pu);flex:none}
+.priv details{margin-top:6px}
+.priv summary{cursor:pointer;font-weight:800;color:var(--pu)}
+.priv ul{margin:6px 0 0;padding-inline-start:18px}
+.entry .actions{display:grid;gap:6px}
+.entry .actions .btn.pri{min-height:54px;font-size:17px}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:min(900px,100%);margin-top:34px}
+.states .card{padding:14px;box-shadow:none;border-width:1.5px}
+.states h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:var(--mu)}
+
+/* ---------- 2 · JOURNEY ---------- */
+.jhead{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:24px 26px}
+.ring{--p:50;width:120px;height:120px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1}
+.ring .v b{font-size:34px}
+.ring .v small{display:block;font-size:12px;color:var(--mu);margin-top:4px;font-weight:700}
+.jhead h1{font-size:44px}
+html[lang=ar] .jhead h1{font-size:32px}
+.jhead .msg{margin:8px 0 12px;font-size:16px}
+.jhead .meta{display:flex;gap:8px;flex-wrap:wrap}
+.jhead .cta{display:grid;gap:8px;justify-items:stretch}
+.trail{position:relative;margin:34px auto 0;max-width:880px}
+.trail .rail{position:absolute;top:0;bottom:0;inset-inline-start:50%;width:0;border-inline-start:3px dashed color-mix(in srgb,var(--ink) 30%,#fff);transform:translateX(-50%)}
+html[dir=rtl] .trail .rail{transform:translateX(50%)}
+.trail .rail i{position:absolute;inset-inline-start:-3px;top:0;width:3px;background:var(--em)}
+.trail .rail i.cur{background:var(--pu)}
+.st{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;margin-bottom:26px}
+.st .pin{grid-column:2;justify-self:center;width:52px;height:52px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;z-index:1;box-shadow:var(--sh)}
+.st .box{grid-row:1;padding:16px 18px;position:relative}
+.st:nth-of-type(odd) .box{grid-column:1}
+.st:nth-of-type(even) .box{grid-column:3}
+.st .box::before{content:"";position:absolute;top:50%;width:22px;border-top:3px solid var(--ink);opacity:.2}
+.st:nth-of-type(odd) .box::before{inset-inline-end:-24px}
+.st:nth-of-type(even) .box::before{inset-inline-start:-24px}
+.st .lv{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mu)}
+html[lang=ar] .st .lv{letter-spacing:0}
+.st h3{font-size:19px;margin:2px 0 4px}
+.st .rk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:99px;margin-top:6px}
+.st .cases{display:grid;gap:6px;margin-top:10px}
+.st .case{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--em-t)}
+.st .case .pts{margin-inline-start:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--em) 70%,var(--ink))}
+.st .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;font-weight:700;flex-wrap:wrap}
+.sync{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--em)}
+.sync.wait{color:var(--or)}
+/* states */
+.st.done .pin{background:var(--em);color:#fff}
+.st.done .box{border-color:var(--ink)}
+.st.done .rk{background:var(--gold-t);border:1.5px solid var(--gold)}
+.st.done .stamp2{position:absolute;top:12px;inset-inline-end:14px;transform:rotate(6deg);border:2px solid var(--em);color:var(--em);font-size:11px;padding:1px 8px;border-radius:5px}
+.st.cur .pin{width:64px;height:64px;background:var(--pu);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 70%,transparent),var(--sh);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--gold) 25%,transparent),var(--sh)}}
+.st.cur .box{border-color:var(--pu);box-shadow:0 4px 0 var(--pu),var(--amb);padding:20px}
+.st.cur h3{font-size:23px}
+.st.cur .rk{background:var(--pu-t);border:1.5px solid var(--pu);color:var(--pu)}
+.st.next .pin{border-style:dashed;color:var(--pu)}
+.st.next .box{border-style:dashed;box-shadow:none;background:color-mix(in srgb,#fff 70%,transparent)}
+.st.lock .pin{border-style:dashed;border-color:color-mix(in srgb,var(--ink) 40%,#fff);color:color-mix(in srgb,var(--ink) 45%,#fff);box-shadow:none;background:var(--cream)}
+.st.lock .box{border:1.5px dashed color-mix(in srgb,var(--ink) 30%,#fff);box-shadow:none;background:transparent}
+.st.lock h3{color:color-mix(in srgb,var(--ink) 70%,#fff)}
+.st.lock .rk,.st.next .rk{border:1.5px dashed color-mix(in srgb,var(--ink) 35%,#fff);color:var(--mu)}
+.st .unl{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mu);margin-top:6px;font-weight:600}
+.finale{text-align:center;padding:22px;border-style:dashed;box-shadow:none;max-width:420px;margin:6px auto 0;background:transparent}
+.finale .disp{font-size:26px}
+
+/* ---------- 3 · LEADERBOARD ---------- */
+.lbhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.lbhead h1{font-size:52px}
+html[lang=ar] .lbhead h1{font-size:36px}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:16px;margin-bottom:22px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;cursor:pointer;background:none;border:0;padding:0}
+.pod .av{width:64px;height:64px;font-size:24px}
+.pod.p1 .av{width:80px;height:80px;font-size:30px}
+.pod .crown{color:var(--gold);margin-bottom:-4px}
+.pod .nm{font-weight:800;font-size:16px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .pt{font-size:13px;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums}
+.pod .blk{width:100%;border:2px solid var(--ink);border-radius:14px 14px 0 0;border-bottom:0;display:grid;place-items:start center;padding-top:12px;margin-top:8px}
+.pod .blk .disp{font-size:44px;line-height:1}
+.pod.p1 .blk{height:150px;background:var(--gold)}
+.pod.p2 .blk{height:112px;background:color-mix(in srgb,var(--pe) 22%,#fff)}
+.pod.p3 .blk{height:88px;background:color-mix(in srgb,var(--or) 22%,#fff)}
+.pod:hover .nm,.pod:focus-visible .nm{color:var(--pu)}
+.podbase{height:14px;border:2px solid var(--ink);border-radius:0 0 10px 10px;background:var(--ink);margin:-22px 0 26px}
+.me{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:14px;align-items:center;padding:12px 16px;border-color:var(--pu);box-shadow:0 3px 0 var(--pu),var(--amb);position:sticky;top:58px;z-index:5;margin-bottom:18px}
+.me .rkn{font-size:30px;color:var(--pu)}
+.me .lbl{font-size:12px;font-weight:800;color:var(--pu);letter-spacing:.06em}
+.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-bottom:2px solid var(--ink)}
+.search{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:12px;padding:0 12px;min-height:44px;background:#fff;flex:1;max-width:360px}
+.search input{border:0;outline:0;flex:1;min-width:0;font-weight:600;background:transparent}
+.search:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 55%,transparent)}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 110px 120px 150px 70px;gap:10px;align-items:center;padding:10px 16px;border-bottom:1.5px solid var(--line2);cursor:pointer;transition:background .15s}
+.row:hover{background:var(--line2)}
+.row.hd{cursor:default;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--mu);background:var(--cream);text-transform:uppercase}
+html[lang=ar] .row.hd{letter-spacing:0}
+.row .r{font-weight:800;font-variant-numeric:tabular-nums;font-size:16px}
+.row .who{display:flex;align-items:center;gap:10px;min-width:0}
+.row .who .av{width:36px;height:36px;font-size:14px}
+.row .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .num{font-weight:800;font-variant-numeric:tabular-nums}
+.row.mine{background:var(--pu-t);box-shadow:inset 4px 0 0 var(--pu)}
+html[dir=rtl] .row.mine{box-shadow:inset -4px 0 0 var(--pu)}
+.pips{display:flex;gap:3px}
+.pips i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink);background:#fff}
+.pips i.on{background:var(--em)}
+.lvc{display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding:2px 8px;border-radius:8px;border:1.5px solid var(--ink);font-weight:800;font-size:13px;background:var(--gold-t)}
+.bd{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:color-mix(in srgb,var(--gold) 60%,var(--ink))}
+.more{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px}
+.skel .av,.skel b,.skel .num{background:var(--line2);color:transparent;border-color:var(--line);border-radius:8px}
+.skel{animation:sk 1.2s ease-in-out infinite;cursor:default}
+@keyframes sk{50%{opacity:.5}}
+
+/* ---------- 4 · PROFILE ---------- */
+.phead{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:24px 26px;margin-bottom:18px}
+.phead .av{width:84px;height:84px;font-size:34px;box-shadow:var(--sh)}
+.phead h1{font-size:46px}
+html[lang=ar] .phead h1{font-size:32px}
+.phead .rkbig{text-align:center;border-inline-start:2px dashed var(--line);padding-inline-start:20px}
+.phead .rkbig .disp{font-size:56px;line-height:1;color:var(--pu)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{padding:16px}
+.stat .k{font-size:12px;font-weight:800;color:var(--mu);letter-spacing:.06em;display:flex;gap:6px;align-items:center}
+html[lang=ar] .stat .k{letter-spacing:0}
+.stat .v{font-size:30px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:15px;color:var(--mu)}
+.stat .na{font-size:15px;font-weight:700;color:var(--mu);margin-top:10px;display:flex;gap:6px;align-items:center}
+.pgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.sec{padding:20px}
+.sec h2{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.badge{border:2px solid var(--ink);border-radius:14px;padding:12px 10px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.3}
+.badge .bi{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);background:var(--gold);box-shadow:0 2px 0 var(--ink)}
+.badge.off{border-style:dashed;border-color:color-mix(in srgb,var(--ink) 30%,#fff);color:var(--mu)}
+.badge.off .bi{background:var(--cream);border-style:dashed;border-color:color-mix(in srgb,var(--ink) 30%,#fff);box-shadow:none;color:color-mix(in srgb,var(--ink) 40%,#fff)}
+.idn{background:var(--gold-t);border-color:var(--ink)}
+.idn p{margin:0 0 10px;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn.danger{color:var(--co);border-color:var(--co);box-shadow:0 3px 0 var(--co)}
+.btn.danger:hover{background:var(--co-t)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .row{grid-template-columns:48px minmax(0,1fr) auto;row-gap:2px}
+  .row .c-hl,.row .c-cl,.row .c-bd{display:none}
+  .row.hd{display:none}
+  .row .sub{display:flex!important;grid-column:2/4;gap:10px;font-size:12.5px;color:var(--mu);align-items:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:1fr}
+}
+@media (min-width:861px){.row .sub{display:none!important}}
+@media (max-width:700px){
+  .wrap{padding:18px 14px 60px}
+  .jhead{grid-template-columns:auto 1fr;padding:18px}
+  .jhead .cta{grid-column:1/-1}
+  .ring{width:92px;height:92px}.ring .v b{font-size:26px}
+  .trail .rail{inset-inline-start:26px;transform:none}
+  html[dir=rtl] .trail .rail{transform:none}
+  .st{grid-template-columns:52px 1fr;gap:12px}
+  .st .pin{grid-column:1;width:44px;height:44px;font-size:15px}
+  .st.cur .pin{width:52px;height:52px}
+  .st:nth-of-type(odd) .box,.st:nth-of-type(even) .box{grid-column:2}
+  .st .box::before{display:none}
+  .podium{gap:8px}
+  .pod .av{width:48px;height:48px;font-size:18px}.pod.p1 .av{width:60px;height:60px}
+  .pod .blk .disp{font-size:32px}
+  .pod.p1 .blk{height:104px}.pod.p2 .blk{height:78px}.pod.p3 .blk{height:60px}
+  .pod .nm{font-size:13.5px}
+  .me{grid-template-columns:auto auto 1fr;top:96px}
+  .me .x-hide{display:none}
+  .phead{grid-template-columns:auto 1fr;padding:18px}
+  .phead .rkbig{grid-column:1/-1;border:0;border-top:2px dashed var(--line);padding:12px 0 0;display:flex;gap:10px;align-items:baseline;justify-content:center}
+  .file{padding:30px 20px 22px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M9 21h6M12 14v7"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-1 8.5H7z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></symbol>
+    <symbol id="i-cloudoff" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-1 8.5H7z"/><path d="M12 11v3M12 16.5v.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6l1-8z"/></symbol>
+  </defs>
+</svg>
+
+<div class="rv" role="region" aria-label="Review controls">
+  <div><b>DESIGN MOCKUP</b> <span class="sample" data-t="sampleTag"></span> <span class="note" data-t="reviewNote"></span></div>
+  <nav aria-label="Screens">
+    <button data-s="entry" aria-pressed="true" data-t="tEntry"></button>
+    <button data-s="journey" aria-pressed="false" data-t="tJourney"></button>
+    <button data-s="board" aria-pressed="false" data-t="tBoard"></button>
+    <button data-s="profile" aria-pressed="false" data-t="tProfile"></button>
+  </nav>
+  <nav aria-label="Language">
+    <button data-l="ar" aria-pressed="true" lang="ar">العربية</button>
+    <button data-l="en" aria-pressed="false" lang="en">English</button>
+  </nav>
+</div>
+
+<main id="app" class="wrap"></main>
+
+<script>
+/* ===== sample data — mockup only, never shipped ===== */
+const L = [ // the game's real levels and titles (from CASES / RK / ARR)
+  {lv:1, rk:["DATA ROOKIE","محقق مبتدئ"], cases:[["Data Crime Scene","مسرح جريمة البيانات"],["The Misleading KPI","المؤشر المضلِّل"],["The Visualization Trap","فخ التصوير البياني"]]},
+  {lv:2, rk:["DATA SCOUT","كشّاف بيانات"], cases:[["The Hidden Outlier","القيمة الشاذة المخفية"]]},
+  {lv:3, rk:["CLUE HUNTER","صائد الأدلة"], cases:[["The Case of the Connected Clues","قضية الأدلة المترابطة"]]},
+  {lv:4, rk:["PATTERN DETECTIVE","محقق الأنماط"], cases:[["The Pattern Behind the Numbers","النمط خلف الأرقام"]]},
+  {lv:5, rk:["DATA INVESTIGATOR","المحقق التحليلي"], cases:[["The Unexpected Drop","الانخفاض غير المتوقع"]]},
+  {lv:6, rk:["ANALYTICAL AGENT","العميل التحليلي"], cases:[["The Case of the Delayed Operations","قضية العمليات المتأخرة"]]},
+  {lv:7, rk:["CASE SPECIALIST","متخصص القضايا"], cases:[["The Multiple Cases Incident","حادثة القضايا المتعددة"]]},
+  {lv:8, rk:["MASTER DATA DETECTIVE","المحقق الأعلى للبيانات"], cases:[["The Truth Behind the Numbers","الحقيقة وراء الأرقام"]]},
+];
+// sample progress: Level 01 + Level 02 solved, Level 03 current
+const PTS = [186,171,192,164]; // per solved case: 100 + best score (sample)
+const SAMPLE_PLAYERS = [
+  ["Najm",1968,8,8,11],["Lina.Data",1904,8,8,10],["سارة_تحليل",1872,8,8,9],["Omar_R",1540,6,6,7],["ريم",1488,6,6,7],
+  ["TrueNorth",1310,5,5,6],["محقق_الشمال",1222,5,5,5],["Haya.BI",1190,5,5,6],["Kai",980,4,4,4],["نوف",930,4,4,5],
+];
+const ME = {name:"Sample_Detective", rank:37, pts:713, hl:2, cl:2, bd:4};
+
+/* ===== strings ===== */
+const S = {
+ sampleTag:["SAMPLE DATA","بيانات تجريبية"],
+ reviewNote:["Not real players. Proposal for review only.","ليست بيانات لاعبين حقيقيين. للمراجعة فقط."],
+ tEntry:["Entry","الدخول"],tJourney:["Journey","مسار التقدم"],tBoard:["Leaderboard","الترتيب العام"],tProfile:["Profile","الملف الشخصي"],
+ fileTab:["CASE FILE · NEW DETECTIVE","ملف قضية · محقق جديد"],stamp:["ID PENDING","هوية قيد الإصدار"],
+ eTitle:["Open your detective file","افتح ملفك كمحقق"],
+ eSub:["Pick a nickname. It is how you appear on the global leaderboard. No email, no password.","اختر اسمًا مستعارًا يظهر به اسمك في الترتيب العام. بلا بريد إلكتروني ولا كلمة مرور."],
+ nick:["Detective nickname","اسمك المستعار كمحقق"],nickPh:["e.g. Najm","مثال: نجم"],
+ ok:["Available","الاسم متاح"],taken:["That nickname is taken. Try:","هذا الاسم مستخدم. جرّب:"],
+ short:["At least 3 characters","3 أحرف على الأقل"],
+ privHead:["I understand how my data is used","أفهم كيف تُستخدم بياناتي"],
+ privBody:["We save your nickname and game progress to show the leaderboard.","نحفظ اسمك المستعار وتقدّمك في اللعبة لعرض الترتيب العام."],
+ privMore:["What exactly is stored?","ما الذي يُحفظ بالضبط؟"],
+ priv1:["Your nickname, solved cases, points and badges.","اسمك المستعار، والقضايا المحلولة، والنقاط، والشارات."],
+ priv2:["An anonymous ID. No email, phone or real name.","معرّف مجهول. لا بريد ولا هاتف ولا اسم حقيقي."],
+ priv3:["Your identity lives in this browser. Clearing browser data or changing device starts a new identity.","هويتك محفوظة في هذا المتصفح. مسح بيانات المتصفح أو تغيير الجهاز يبدأ هوية جديدة."],
+ priv4:["You can delete your data any time from your profile.","يمكنك حذف بياناتك في أي وقت من ملفك الشخصي."],
+ go:["Start investigating","ابدأ التحقيق"],skip:["Play without the leaderboard","العب دون الترتيب العام"],
+ stTitle:["Other states of this screen","حالات أخرى لهذه الشاشة"],
+ stTaken:["NAME TAKEN","اسم مستخدم"],stLoad:["CREATING YOUR FILE","جارٍ إنشاء ملفك"],stOff:["OFFLINE","بلا اتصال"],
+ creating:["Creating your file…","جارٍ إنشاء ملفك…"],
+ offMsg:["Can't reach the leaderboard right now. You can play, and join later from the header.","تعذّر الوصول إلى الترتيب العام الآن. يمكنك اللعب والانضمام لاحقًا من الشريط العلوي."],
+ back:["Back to the game","العودة إلى اللعبة"],
+ jEyebrow:["INVESTIGATION JOURNEY","مسار التحقيق"],jTitle:["Your path to Master Detective","طريقك إلى المحقق الأعلى"],
+ jMsg:["Two levels closed. The clues are starting to connect.","أغلقت مستويين. بدأت الأدلة تترابط."],
+ cases:["cases","قضايا"],solved:["solved","محلولة"],
+ cont:["Continue · Level 03","تابع · المستوى 03"],
+ level:["LEVEL","المستوى"],rankEarned:["Rank earned","الرتبة المكتسبة"],rankNext:["Rank to earn","الرتبة القادمة"],
+ closed:["CASE CLOSED","قضية مغلقة"],pts:["pts","نقطة"],
+ synced:["Saved to leaderboard","محفوظة في الترتيب"],waiting:["Waiting to sync","بانتظار المزامنة"],
+ now:["You are here","أنت هنا"],open:["Open case","افتح القضية"],
+ unlockAfter:["Unlocks when you solve Level","يُفتح بعد حل المستوى"],
+ finTitle:["FINAL REPORT","التقرير النهائي"],finSub:["Solve Level 08 to unlock the finale and your Detective Credential.","حُلّ المستوى 08 لفتح الخاتمة وبطاقة المحقق."],
+ bEyebrow:["GLOBAL LEADERBOARD","الترتيب العام"],bTitle:["The Detectives' Board","لوحة المحققين"],
+ bSub:["Every detective with at least one solved case.","كل محقق حلّ قضية واحدة على الأقل."],
+ players:["detectives","محققًا"],you:["YOUR POSITION","موقعك"],
+ search:["Search a nickname","ابحث عن اسم مستعار"],
+ hRank:["Rank","الترتيب"],hName:["Detective","المحقق"],hPts:["Points","النقاط"],hHL:["Highest level","أعلى مستوى"],hCL:["Levels completed","المستويات المكتملة"],hBd:["Badges","الشارات"],
+ more:["Load more","عرض المزيد"],showing:["Showing 10 of 1,284","يُعرض 10 من 1,284"],
+ viewProfile:["View profile","عرض الملف"],
+ pEyebrow:["DETECTIVE FILE","ملف المحقق"],
+ gRank:["GLOBAL RANK","الترتيب العام"],
+ kPts:["POINTS","النقاط"],kLv:["LEVELS COMPLETED","المستويات المكتملة"],kCur:["CURRENT LEVEL","المستوى الحالي"],kHigh:["HIGHEST LEVEL","أعلى مستوى"],
+ kProg:["PROGRESS","التقدم"],kLast:["LAST ACTIVE","آخر نشاط"],kBadges:["BADGES","الشارات"],kStreak:["BEST CASE SCORE","أفضل درجة قضية"],
+ na:["Not available yet","غير متاح بعد"],today:["Today","اليوم"],
+ secBadges:["Badges","الشارات"],secId:["Your guest identity","هويتك كضيف"],
+ idText:["You play as a guest. Your detective file is tied to this browser. If you clear browser data or switch device, it can't be recovered.","أنت تلعب كضيف. ملفك مرتبط بهذا المتصفح، ولا يمكن استعادته إذا مسحت بيانات المتصفح أو غيّرت الجهاز."],
+ idFuture:["Account recovery (email or Google) may be added later without losing progress.","قد نضيف لاحقًا استعادة الحساب (بالبريد أو Google) دون فقدان التقدم."],
+ rename:["Change nickname","تغيير الاسم"],del:["Delete my data","حذف بياناتي"],journeyBtn:["Open my journey","افتح مسار التقدم"],
+ secJourney:["Journey","مسار التقدم"],
+};
+const BADGES = [["SHARP EYES","عين حادة","i-eye",1],["CLUE HUNTER","صائد الأدلة","i-link",1],["EAGLE EYE","عين الصقر","i-search",1],["DATA DETECTIVE","محقق البيانات","i-chart",1],["PATTERN DETECTIVE","محقق الأنماط","i-layers",0],["DATA INVESTIGATOR","المحقق التحليلي","i-search",0],["ANALYTICAL AGENT","العميل التحليلي","i-bolt",0],["CASE SPECIALIST","متخصص القضايا","i-star",0],["MASTER DATA DETECTIVE","المحقق الأعلى للبيانات","i-crown",0],["PATTERN HUNTER","صائد الأنماط","i-chart",0],["FAST INVESTIGATOR","المحقق السريع","i-clock",0],["MASTER CONNECTOR","خبير الربط","i-link",0]];
+
+let LG="ar", SCR="entry";
+const t=k=>S[k]?S[k][LG=="ar"?1:0]:k, tt=a=>a[LG=="ar"?1:0];
+const ic=(id,c="")=>`<svg class="ic ${c}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const n2=n=>String(n).padStart(2,"0");
+const fmt=n=>n.toLocaleString(LG=="ar"?"ar-u-nu-latn":"en");
+const AVC=["#F2B84B","#16A085","#E85D75","#5964E0","#F28C28","#6C3FC5"];
+const avc=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))>>>0;return AVC[h%AVC.length]};
+const av=(name,cls="")=>{const c=avc(name);const fg=(c=="#6C3FC5"||c=="#5964E0"||c=="#16A085")?"#fff":"#25213B";return `<span class="av ${cls}" style="background:${c};color:${fg}" aria-hidden="true">${[...name][0].toUpperCase()}</span>`};
+
+/* ===== 1 · entry ===== */
+function entry(){return `
+<section class="entry" aria-labelledby="e-h">
+  <form class="card file" onsubmit="return false">
+    <div class="tab">${t("fileTab")}</div>
+    <span class="stamp stampf" aria-hidden="true">${t("stamp")}</span>
+    <h1 id="e-h" class="disp">${t("eTitle")}</h1>
+    <p class="mu" style="margin:0">${t("eSub")}</p>
+    <div class="field">
+      <label for="nick">${t("nick")}</label>
+      <div class="inp">${ic("i-user")}<input id="nick" maxlength="20" autocomplete="nickname" placeholder="${t("nickPh")}" value="Sample_Detective" aria-describedby="nick-h"><span class="cnt" id="cnt">16/20</span></div>
+      <div class="hint ok" id="nick-h" aria-live="polite">${ic("i-check")} ${t("ok")}</div>
+    </div>
+    <label class="priv"><input type="checkbox" checked>
+      <span><b>${t("privHead")}</b><br>${t("privBody")}
+        <details><summary>${t("privMore")}</summary><ul><li>${t("priv1")}</li><li>${t("priv2")}</li><li>${t("priv3")}</li><li>${t("priv4")}</li></ul></details>
+      </span></label>
+    <div class="actions">
+      <button class="btn pri" type="submit">${t("go")} ${ic("i-arrow","flip")}</button>
+      <button class="btn ghost" type="button">${t("skip")}</button>
+    </div>
+  </form>
+  <div class="states" aria-label="${t("stTitle")}">
+    <div class="card"><h4>${t("stTaken")}</h4>
+      <div class="inp" style="border-color:var(--co)">${ic("i-user")}<input value="Najm" aria-label="${t("nick")}" readonly></div>
+      <div class="hint bad">${ic("i-x")} ${t("taken")}</div>
+      <div class="sugg"><button type="button">Najm.2</button><button type="button">Najm_Data</button><button type="button">Najm_7</button></div></div>
+    <div class="card"><h4>${t("stLoad")}</h4>
+      <button class="btn pri" style="width:100%" disabled>${t("creating")}</button></div>
+    <div class="card"><h4>${t("stOff")}</h4>
+      <div class="hint" style="color:var(--or);align-items:flex-start">${ic("i-cloudoff")} <span>${t("offMsg")}</span></div></div>
+  </div>
+</section>`}
+
+/* ===== 2 · journey ===== */
+function journey(){
+  const done=4, pct=Math.round(done/10*100), C=2*Math.PI*52;
+  let ci=0;
+  const st=L.map((l,i)=>{
+    const state=i<2?"done":i==2?"cur":i==3?"next":"lock";
+    const title=tt(l.cases.length>1?["Three training cases","ثلاث قضايا تدريبية"]:l.cases[0]);
+    let body="";
+    if(state=="done"){
+      body=`<div class="cases">${l.cases.map(c=>`<div class="case">${ic("i-check")} ${tt(c)}<span class="pts">+${PTS[ci++]} ${t("pts")}</span></div>`).join("")}</div>
+      <div class="foot"><span class="sync">${ic("i-cloud")} ${t("synced")}</span></div>`;
+    } else if(state=="cur"){
+      body=`<p class="mu" style="margin:6px 0 0">${LG=="ar"?"اربط الأدلة واشرح ما حدث للرحلة SV417.":"Connect the clues and explain what happened to SV417."}</p>
+      <div class="foot"><span class="chip" style="border-color:var(--pu);color:var(--pu)">${ic("i-pin")} ${t("now")}</span><button class="btn pri">${t("open")} ${ic("i-arrow","flip")}</button></div>`;
+    } else {
+      body=`<div class="unl">${ic("i-lock")} ${t("unlockAfter")} ${n2(l.lv-1)}</div>`;
+    }
+    return `<li class="st ${state}">
+      <span class="pin" aria-hidden="true">${state=="done"?ic("i-check"):state=="lock"?ic("i-lock"):n2(l.lv)}</span>
+      <div class="card box">
+        ${state=="done"?`<span class="stamp2 stampf" aria-hidden="true">${t("closed")}</span>`:""}
+        <div class="lv">${t("level")} ${n2(l.lv)}</div>
+        <h3>${title}</h3>
+        <span class="rk">${ic("i-star")} ${state=="done"?t("rankEarned"):t("rankNext")}: ${tt(l.rk)}</span>
+        ${body}
+      </div></li>`}).join("");
+  return `
+<div class="toprow"><a class="back" href="#" onclick="return false">${ic("i-back","flip")} ${t("back")}</a><span class="chip">${ic("i-cloud")} ${t("synced")}</span></div>
+<section class="card jhead" aria-labelledby="j-h">
+  <div class="ring" role="img" aria-label="${pct}%">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#25213B" stroke-opacity=".08" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#6C3FC5" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg>
+    <div class="v"><div><b>${pct}%</b><small>${done}/10 ${t("cases")}</small></div></div>
+  </div>
+  <div>
+    <div class="eyebrow">${t("jEyebrow")}</div>
+    <h1 id="j-h" class="disp">${t("jTitle")}</h1>
+    <p class="msg">${t("jMsg")}</p>
+    <div class="meta"><span class="chip">${ic("i-star")} ${tt(L[1].rk)}</span><span class="chip">${ic("i-trophy")} ${fmt(713)} ${t("pts")}</span></div>
+  </div>
+  <div class="cta"><button class="btn pri">${t("cont")} ${ic("i-arrow","flip")}</button></div>
+</section>
+<div class="trail">
+  <div class="rail" aria-hidden="true"><i style="height:30%"></i></div>
+  <ol style="list-style:none;padding:0;margin:0" aria-label="${t("jEyebrow")}">${st}</ol>
+</div>
+<div class="card finale"><div class="eyebrow">${ic("i-crown")}</div><div class="disp">${t("finTitle")}</div><p class="mu" style="margin:6px 0 0">${t("finSub")}</p></div>`}
+
+/* ===== 3 · leaderboard ===== */
+function board(){
+  const P=SAMPLE_PLAYERS, pod=(p,i)=>`<button class="pod p${i+1}" aria-label="#${i+1} ${p[0]}, ${fmt(p[1])} ${t("pts")}">
+      ${i==0?ic("i-crown","crown"):""}${av(p[0])}<span class="nm">${p[0]}</span><span class="pt">${fmt(p[1])} ${t("pts")}</span>
+      <span class="blk"><span class="disp">${i+1}</span></span></button>`;
+  const pips=n=>`<span class="pips" aria-label="${n}/8">${[...Array(8)].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span>`;
+  const row=(r,p,mine)=>`<li class="row${mine?" mine":""}" tabindex="0" aria-label="${t("viewProfile")}: ${p[0]}">
+      <span class="r">#${r}</span>
+      <span class="who">${av(p[0])}<b>${p[0]}</b></span>
+      <span class="num">${fmt(p[1])}</span>
+      <span class="c-hl"><span class="lvc">${n2(p[2])}</span></span>
+      <span class="c-cl">${pips(p[3])}</span>
+      <span class="c-bd bd">${ic("i-star")} ${p[4]}</span>
+      <span class="sub" style="display:none">${t("hHL")} <span class="lvc">${n2(p[2])}</span> · ${ic("i-star")} ${p[4]}</span></li>`;
+  return `
+<div class="toprow"><a class="back" href="#" onclick="return false">${ic("i-back","flip")} ${t("back")}</a></div>
+<div class="lbhead"><div><div class="eyebrow">${t("bEyebrow")}</div><h1 class="disp">${t("bTitle")}</h1><p class="mu" style="margin:4px 0 0">${t("bSub")}</p></div>
+  <span class="chip">${ic("i-user")} 1,284 ${t("players")}</span></div>
+<div class="podium">${pod(P[1],1)}${pod(P[0],0)}${pod(P[2],2)}</div>
+<div class="podbase" aria-hidden="true"></div>
+<div class="card me" aria-label="${t("you")}">
+  <span class="lbl">${t("you")}</span><span class="rkn disp">#${ME.rank}</span>
+  <span class="who" style="display:flex;gap:10px;align-items:center;min-width:0">${av(ME.name)}<b>${ME.name}</b></span>
+  <span class="num x-hide" style="font-weight:800">${fmt(ME.pts)} ${t("pts")}</span>
+  <span class="x-hide"><span class="lvc">${n2(ME.hl)}</span></span>
+</div>
+<section class="card" style="overflow:hidden">
+  <div class="tools"><label class="search">${ic("i-search")}<span class="sr">${t("search")}</span><input type="search" placeholder="${t("search")}"></label><span class="mu" style="font-size:13px;font-weight:700">${t("showing")}</span></div>
+  <ul class="rows">
+    <li class="row hd"><span>${t("hRank")}</span><span>${t("hName")}</span><span>${t("hPts")}</span><span>${t("hHL")}</span><span>${t("hCL")}</span><span>${t("hBd")}</span></li>
+    ${P.slice(3).map((p,i)=>row(i+4,p)).join("")}
+    ${row(ME.rank,[ME.name,ME.pts,ME.hl,ME.cl,ME.bd],1)}
+    <li class="row skel" aria-hidden="true"><span class="r">&nbsp;</span><span class="who"><span class="av"></span><b>xxxxxxxxx</b></span><span class="num">0000</span><span class="c-hl"></span><span class="c-cl"></span><span class="c-bd"></span></li>
+  </ul>
+  <div class="more"><button class="btn">${t("more")}</button></div>
+</section>`}
+
+/* ===== 4 · profile ===== */
+function profile(){
+  return `
+<div class="toprow"><a class="back" href="#" onclick="return false">${ic("i-back","flip")} ${t("back")}</a></div>
+<section class="card phead">
+  ${av(ME.name)}
+  <div><div class="eyebrow">${t("pEyebrow")}</div><h1 class="disp">${ME.name}</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><span class="chip">${ic("i-star")} ${tt(L[1].rk)}</span><span class="chip">${ic("i-trophy")} ${fmt(ME.pts)} ${t("pts")}</span></div></div>
+  <div class="rkbig"><div class="eyebrow">${t("gRank")}</div><div class="disp">#${ME.rank}</div><div class="mu" style="font-size:12px;font-weight:700">/ 1,284</div></div>
+</section>
+<div class="stats">
+  <div class="card stat"><div class="k">${ic("i-trophy")} ${t("kPts")}</div><div class="v">${fmt(ME.pts)}<small> / 2,000</small></div></div>
+  <div class="card stat"><div class="k">${ic("i-layers")} ${t("kLv")}</div><div class="v">2<small> / 8</small></div></div>
+  <div class="card stat"><div class="k">${ic("i-pin")} ${t("kCur")}</div><div class="v">03</div></div>
+  <div class="card stat"><div class="k">${ic("i-chart")} ${t("kHigh")}</div><div class="v">02</div></div>
+  <div class="card stat"><div class="k">${ic("i-map")} ${t("kProg")}</div><div class="v">40%</div><div class="meter" style="margin-top:8px"><i style="width:40%"></i></div></div>
+  <div class="card stat"><div class="k">${ic("i-star")} ${t("kBadges")}</div><div class="v">4<small> / 12</small></div></div>
+  <div class="card stat"><div class="k">${ic("i-bolt")} ${t("kStreak")}</div><div class="v">92%</div></div>
+  <div class="card stat"><div class="k">${ic("i-clock")} ${t("kLast")}</div><div class="na">${ic("i-cloudoff")} ${t("na")}</div></div>
+</div>
+<div class="pgrid">
+  <section class="card sec"><h2>${ic("i-star")} ${t("secBadges")}</h2>
+    <div class="badges">${BADGES.map(b=>`<div class="badge${b[3]?"":" off"}"><div class="bi">${ic(b[3]?b[2]:"i-lock")}</div>${LG=="ar"?b[1]:b[0]}</div>`).join("")}</div></section>
+  <div style="display:grid;gap:18px;align-content:start">
+    <section class="card sec idn"><h2>${ic("i-shield")} ${t("secId")}</h2><p>${t("idText")}</p><p class="mu" style="font-size:13px">${t("idFuture")}</p>
+      <div class="acts"><button class="btn">${ic("i-edit")} ${t("rename")}</button><button class="btn danger">${ic("i-trash")} ${t("del")}</button></div></section>
+    <section class="card sec"><h2>${ic("i-map")} ${t("secJourney")}</h2><div class="meter"><i style="width:40%"></i></div>
+      <p class="mu" style="font-size:13px;margin:8px 0 12px">4/10 ${t("cases")} ${t("solved")}</p><button class="btn pri">${t("journeyBtn")} ${ic("i-arrow","flip")}</button></section>
+  </div>
+</div>`}
+
+function render(){
+  document.documentElement.lang=LG;document.documentElement.dir=LG=="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==SCR));
+  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==LG));
+  const m={entry,journey,board,profile}[SCR];
+  document.getElementById("app").innerHTML=`<div class="screen on">${m()}</div>`;
+  const n=document.getElementById("nick");
+  if(n)n.addEventListener("input",()=>{const v=n.value.trim(),h=document.getElementById("nick-h");document.getElementById("cnt").textContent=n.value.length+"/20";
+    h.className="hint "+(v.length>=3?"ok":"bad");h.innerHTML=v.length>=3?ic("i-check")+" "+t("ok"):ic("i-x")+" "+t("short")});
+}
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{SCR=b.dataset.s;render();scrollTo(0,0)});
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{LG=b.dataset.l;render()});
+render();
+</script>
+</body>
+</html>
