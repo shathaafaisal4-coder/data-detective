@@ -197,7 +197,8 @@
   function draw() {
     const cv = document.getElementById("dd-cv"); if (!cv) return;
     const go = () => paint(cv);
-    if (document.fonts && document.fonts.load) Promise.all(["700 40px 'Bebas Neue'", "800 40px Cairo", "600 20px Inter", "400 20px 'Special Elite'"].map(f => document.fonts.load(f).catch(() => 0))).then(go, go); else go();
+    if (document.fonts && document.fonts.load) Promise.all(["700 40px 'Bebas Neue'", "800 40px Cairo", "600 20px Inter", "400 20px 'Special Elite'"].map(f => document.fonts.load(f).catch(() => 0))
+      .concat(["700 15px Cairo", "800 25px Cairo"].map(f => document.fonts.load(f, "اعتماد من المحللة شذى الحجيلي").catch(() => 0)))).then(go, go); else go();   // Arabic letters of the approval seal (also on English credentials)
   }
   function paint(cv) {
     const x = cv.getContext("2d"), W = 1200, H = 675, A = ar(), s = stats();
@@ -245,8 +246,19 @@
     const dt = new Date(Math.max(...Object.values(R.c).map(r => r.d || 0), 0) || Date.now());
     x.fillStyle = INK; x.globalAlpha = .7; x.font = body(17, 500);
     x.fillText(T("Issued", "صدرت") + " " + dt.toLocaleDateString(A ? "ar-u-ca-gregory-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric" }) + "  ·  DATA DETECTIVE", L, 628); x.globalAlpha = 1;
-    x.save(); x.translate(A ? 180 : W - 180, 612); x.rotate(-0.1); x.strokeStyle = CO; x.fillStyle = CO; x.lineWidth = 5; x.globalAlpha = .9;
-    x.strokeRect(-128, -38, 256, 66); x.lineWidth = 2; x.strokeRect(-120, -30, 240, 50); x.textAlign = "center"; x.direction = A ? "rtl" : "ltr"; x.font = disp(A ? 26 : 38); x.fillText(T("CASE CLOSED", "أُغلقت القضايا"), 0, A ? 4 : 8); x.restore();
+    // approval seal of the creator: rosette medallion + double-bordered plate, deep purple ink
+    x.save(); x.translate(A ? 180 : W - 180, 608); x.rotate(-0.04); x.globalAlpha = .95;
+    const DP = "#4B2C9B", rr = (l, t, w, h, r) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); };
+    rr(-84, -34, 224, 68, 12); x.fillStyle = "rgba(108,63,197,.07)"; x.fill(); x.strokeStyle = DP; x.lineWidth = 4; x.stroke();
+    rr(-78, -28, 212, 56, 8); x.lineWidth = 1.5; x.stroke();
+    const mx = -108; x.beginPath(); for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2, r = 36 + 2.4 * Math.cos(a * 20); x.lineTo(mx + r * Math.cos(a), r * Math.sin(a)); } x.closePath(); x.fillStyle = DP; x.fill();
+    x.strokeStyle = GO; x.lineWidth = 2; x.beginPath(); x.arc(mx, 0, 28.5, 0, 6.3); x.stroke();
+    x.strokeStyle = CR; x.lineCap = "round"; x.lineWidth = 4.5; x.beginPath(); x.arc(mx - 4, -4, 12, 0, 6.3); x.stroke(); x.lineWidth = 5.5; x.beginPath(); x.moveTo(mx + 5, 5); x.lineTo(mx + 14, 14); x.stroke();
+    x.strokeStyle = GO; x.lineWidth = 3; x.lineJoin = "round"; x.beginPath(); x.moveTo(mx - 10, -4); x.lineTo(mx - 5.5, 1); x.lineTo(mx + 2, -9); x.stroke(); x.lineCap = "butt"; x.lineJoin = "miter";
+    x.fillStyle = DP; x.textAlign = "center"; x.direction = "rtl";
+    x.font = "700 15px Cairo, sans-serif"; x.fillText("اعتماد من المحللة", 30, -11);
+    x.fillStyle = GO; [-50, 110].forEach(dx => { x.beginPath(); x.moveTo(dx, -20); x.lineTo(dx + 4, -16); x.lineTo(dx, -12); x.lineTo(dx - 4, -16); x.closePath(); x.fill(); });
+    x.fillStyle = DP; x.font = "800 25px Cairo, sans-serif"; x.fillText("شذى الحجيلي", 30, 17); x.restore();
   }
   function download() {
     const cv = document.getElementById("dd-cv"); if (!cv) return; paint(cv);
