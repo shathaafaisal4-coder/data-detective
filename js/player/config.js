@@ -15,6 +15,6 @@
    game behaves exactly as before (progress saved on this device only).
    ========================================================================== */
 window.DD_SUPABASE = {
-  url: "",
-  key: ""
+  url: "https://seoabewrjyzhiivqhsgi.supabase.co",
+  key: "sb_publishable_RbqjoWe8TumpVVf_OrcNeQ_kg78H21P"
 };
