@@ -18,7 +18,7 @@ This report lists **only tests that were actually run**, with their real results
 | Browser end-to-end | `npm run test:e2e` | **14 / 14 passed** |
 | Game regression, original vs new (random walks) | `npm run test:regression` | **28 / 28 passed** |
 | Game regression, original vs new (completion sweeps) | same command | **4 / 4 passed** |
-| Live security on the real project | `npm run test:live -- --yes` | **not run**: no project yet (see below) |
+| Live security on the real Supabase project | `npm run test:live -- --yes` | **36 / 36 passed** (2026-12-08, owner-approved) |
 
 ### 1. Unit tests: `tests/unit/rules.test.mjs`
 * The unlock chain equals the game's own `isL()`, evaluated from `index.html`, in every progress state the game can be in.
@@ -83,6 +83,13 @@ In joined mode the server total equalled exactly Σ(100 + Investigation Score) o
 * **Live security script, dry run:** `tests/live/rls-live.mjs` was run against the local stand-in server: 36/36. This only proves the script works. The stand-in does not implement direct table URLs, so the "cannot read tables directly" lines are only meaningful against the real project.
 * **Release staging:** `scripts/stage-release.mjs` built a release copy in a scratch folder. It refused to write into the published package, the project, or an existing folder. The staged game, `leaderboard.html` and the showcase opened from disk (`file://`) with no errors and no failed loads. The published package was not modified.
 
+### 5b. Real Supabase project (2026-12-08)
+* The owner created the project, enabled anonymous sign-ins and ran the migration once in the SQL editor. A second accidental run stopped at its first statement (`relation "players" already exists`) and changed nothing.
+* A read-only check of the catalog matched the migration exactly: 3 tables, RLS on 3, 20 functions, 0 table rights for browser roles, 3 visitor functions, 11 player functions.
+* The URL and the **publishable** key are in `js/player/config.js`. No secret key was used or requested.
+* A read-only first contact as a visitor: the leaderboard was readable (empty), the nickname check worked, and a direct read of `players` was refused (`42501 permission denied`).
+* **Live security check, 36 / 36:** visitors and players cannot read, insert, update or delete any table directly; internal helpers cannot be called; impossible scores, unknown cases and locked cases were refused; 100 + 80 = 180 points; the same event counted once; the 20-second limit held; badges without their case were ignored; the public profile shows no id; one player cannot affect another; search returns `is_me = false` for a visitor. Both throw-away players' data was deleted afterwards, and the public leaderboard was empty again. Their anonymous sign-ins remain in Authentication → Users, with no data.
+
 ### 6. Problems found by these tests and fixed
 | Problem | Found by | Fix |
 |---|---|---|
@@ -96,7 +103,7 @@ In joined mode the server total equalled exactly Σ(100 + Investigation Score) o
 | Closing a panel reset the page's scroll lock to empty instead of the previous value | code review | previous value restored |
 
 ### 7. Not tested yet
-* **The real Supabase project:** it does not exist yet. After setup, `npm run test:live -- --yes` runs the attacks with the public key only, then a manual check in the browser. Until then, **Supabase is not connected and the leaderboard is not live.**
+* **The game in a browser against the real project:** joining, solving a case and seeing it on the leaderboard has not been tried on the real project yet (only against the local stand-in). The site with this update is **not published**.
 * **Real phones and tablets:** layouts were checked with Chrome's device emulation (390 / 768 / 1366 px), not on physical devices or Safari.
 * **Screen readers:** keyboard navigation, focus and `aria-live` regions were tested; no screen reader (NVDA / VoiceOver) session was run.
 * **CAPTCHA:** not supported by the code yet (`SUPABASE_SETUP.md` says not to enable it).
