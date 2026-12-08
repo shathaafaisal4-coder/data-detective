@@ -34,7 +34,9 @@ const SNAP = `(()=>{
   // textContent, not innerText: the presentation layer (fx.js) fades content in with GSAP, and innerText
   // skips text that is still mid-fade. The player layer adds no page CSS (its styles live in Shadow DOM),
   // so the rendered CONTENT is what can differ, and that is what is compared.
-  const tx=s=>{ const e=document.querySelector(s); return e? e.textContent.replace(/\\s+/g,' ').trim() : null };
+  // the ONLY masked value: record.js shows real seconds spent on a case (wall clock), which two
+  // browsers cannot match to the second. Everything else, including the game's own clocks, is compared.
+  const tx=s=>{ const e=document.querySelector(s); return e? e.textContent.replace(/\\s+/g,' ').replace(/\\d+:\\d\\d(?=\\s*(on the case|على القضية|Time on case|الوقت على القضية))/g,'‹time›').trim() : null };
   return {
     S:j(S), C:j(C), m:tx('#m'), nav:tx('#nav'), xp:tx('#xp'), ov:tx('#ov'), fb:tx('#fb'),
     rank: typeof rank==='function' ? j(rank()) : null,
@@ -76,6 +78,7 @@ function firstDiff(a, b) {
   return null;
 }
 
+const ready = (p, i) => p.waitFor(i ? `document.readyState==='complete' && !!window.DDP && !!window.DDPUI` : `document.readyState==='complete' && typeof S!=='undefined'`, 30000);
 async function openPair(off, on, mode, lang, preload, seed) {
   const pages = [await launch(), await launch()];
   const urls = [off.url + "/orig/index.html", (mode === "joined" ? on : off).url + "/index.html"];
@@ -83,7 +86,9 @@ async function openPair(off, on, mode, lang, preload, seed) {
     await p.size(1366, 900);
     await p.send("Page.addScriptToEvaluateOnNewDocument", { source: `Math.random=(${MULBERRY})(${seed});` + (preload ? `try{if(!sessionStorage.getItem('rg')){localStorage.setItem('dd_progress_v1',${JSON.stringify(JSON.stringify(preload))});sessionStorage.setItem('rg','1')}}catch(e){}` : "") });
   }
-  await Promise.all(pages.map((p, i) => p.goto(urls[i] + (lang === "ar" ? "#ar" : ""), 5000)));
+  await Promise.all(pages.map((p, i) => p.goto(urls[i] + (lang === "ar" ? "#ar" : ""), 2500)));
+  await Promise.all(pages.map(ready));                 // fully loaded, not just "a few seconds later"
+  await sleep(1500);
   return { pages, urls };
 }
 
@@ -113,7 +118,8 @@ async function run(off, on, mode, lang, pre, seed) {
     await check("after load");
     for (; steps < STEPS; steps++) {
       if (steps === Math.floor(STEPS / 2)) {             // reload in the middle: saved progress must load the same
-        await Promise.all([O, N].map((p, i) => p.goto(urls[i] + (lang === "ar" ? "#ar" : ""), 4000))); reloads++;
+        await Promise.all([O, N].map((p, i) => p.goto(urls[i] + (lang === "ar" ? "#ar" : ""), 2500))); reloads++;
+        await Promise.all([O, N].map(ready)); await sleep(1500);
         if (mode === "joined") await N.eval(`window.DDPUI && DDPUI.close(); 1`);
         await check("after reload");
       }
@@ -143,10 +149,10 @@ async function run(off, on, mode, lang, pre, seed) {
     const done = await N.eval(`S.done.join('')`);
     let sent = "";
     if (mode === "joined") {
-      // every event the walk produced must reach the database. A completion refused by the
-      // 20-second rate limit is retried after 21 s, so allow up to 30 s for the queue to empty.
-      const t0 = Date.now(); let left;
-      while ((left = await N.eval(`DDP.queue.length`)) && Date.now() - t0 < 30000) await sleep(500);
+      // every event the walk produced must reach the database. Completions must be 20 s apart on
+      // the server (a refused one is retried after 21 s): allow 25 s per waiting completion, at least 30 s.
+      const t0 = Date.now(), allow = Math.max(30000, 25000 * await N.eval(`DDP.queue.filter(e=>e.t==='done').length`)); let left;
+      while ((left = await N.eval(`DDP.queue.length`)) && Date.now() - t0 < allow) await sleep(500);
       if (left) {
         const diag = await N.eval(`(async()=>{ const before={status:DDP.status, q:DDP.queue.map(e=>e.t+e.c+'@'+Math.round((Date.now()-e.ts)/1000)+'s')};
           let rpc; try { const s=JSON.parse(localStorage.getItem('dd_auth_v1')); const e=DDP.queue[0];
@@ -165,8 +171,67 @@ async function run(off, on, mode, lang, pre, seed) {
     return true;
   } catch (e) {
     console.log(`FAIL ${tag}: ${e.message}`);
+    try { console.log("   page errors (new):", JSON.stringify(N.errors).slice(0, 600), "· url:", await N.eval("location.href")); } catch (x) { }
+    if (mode === "joined") try {
+      const r = await on.db.query("select now() as now, last_complete_at, points, cases_done, nickname from public.players where nickname like $1", ["Reg" + lang + pre + "%"]);
+      console.log("   server row:", JSON.stringify(r.rows));
+    } catch (x) { console.log("   server row: " + x.message); }
     return false;
   } finally { await O.close(); await N.close(); }
+}
+
+// Completion sweep: every case, Case 01 → MASTER, opened with start(n) and closed with the game's
+// own report() (the function the game calls when a case is solved), in both builds. Covers what
+// the random walk cannot reach: finishing Levels 02–08, the final report and the credential.
+// In joined mode the server total must equal Σ(100 + Investigation Score) over the 10 cases.
+// What closing a case needs, identical in both builds. Case 01: its clue lists (normally filled by the
+// clue hunt, which the random walks really play). Case 09 (Level 07): a decision in each sub-case,
+// made with the game's own l7y(). MASTER case: the supported action with two valid pieces of evidence,
+// decided by the game's own l8dc(). Then the game's own report().
+const CLOSE = `if(C.n===0){C.fp=C.fp||[];C.fnd=C.fnd||[]}
+  if(C.n===8){["A","B","C"].forEach(k=>l7y(k,0))}
+  if(C.n===9){C.so=1;C.rz=new Set([0,1]);l8dc()}
+  report(); 1`;
+async function sweep(off, on, mode, lang, seed) {
+  const tag = `${lang}/${mode}/sweep`;
+  const { pages: [O, N] } = await openPair(off, on, mode, lang, null, seed);
+  try {
+    const nick = ("Swp" + lang + seed).slice(0, 20);
+    if (mode === "joined") {
+      if ((await N.eval(`DDP.join(${JSON.stringify(nick)}).then(()=>DDP.state.mode)`)) !== "joined") throw new Error("could not join");
+      await N.eval(`DDPUI.close(); 1`);
+    }
+    const check = async where => {
+      let d;
+      for (let t = 0; t < 8; t++) { const [a, b] = await Promise.all([O.eval(SNAP), N.eval(SNAP)]); if (!(d = firstDiff(a, b))) return; await sleep(300); }
+      throw new Error(`[${tag}] ${where}: ${d}`);
+    };
+    let expect = 0;
+    for (let n = 0; n < 10; n++) {
+      if (mode === "joined") await on.db.query("update public.players set last_complete_at = last_complete_at - interval '1 minute' where nickname = $1", [nick]);
+      await Promise.all([O, N].map(p => p.eval(`start(${n}); next(); 1`))); await sleep(400);
+      await check(`case ${n + 1} opened`);
+      await Promise.all([O, N].map(p => p.eval(CLOSE))); await sleep(900);
+      await check(`case ${n + 1} closed`);
+      if (mode === "joined") {
+        expect += 100 + (await N.eval(`DDRules.quality(C.dim)`) ?? 0);
+        await N.waitFor(`DDP.queue.length===0`, 20000);
+      }
+    }
+    const done = await N.eval(`S.done.join('')`);
+    if (done !== "1111111111") throw new Error(`[${tag}] not all cases closed: ${done}`);
+    let extra = "";
+    if (mode === "joined") {
+      const srv = await N.eval(`DDP.refresh().then(()=>({points: DDP.state.srv.points, cases: DDP.state.srv.cases_done, levels: DDP.state.srv.levels_done}))`);
+      if (srv.cases !== 10 || srv.levels !== 8 || srv.points !== expect) throw new Error(`[${tag}] server ${JSON.stringify(srv)}, expected ${expect} points / 10 cases / 8 levels`);
+      extra = ` · server ${srv.points} pts = Σ(100 + score), 10 cases, 8 levels`;
+    }
+    const errs = [O.errors, N.errors].map(e => e.filter(x => !/Failed to load resource/.test(x)));
+    if (JSON.stringify(errs[0]) !== JSON.stringify(errs[1])) throw new Error(`[${tag}] page errors differ: ${JSON.stringify(errs)}`);
+    console.log(`ok  ${tag.padEnd(16)} all 10 cases closed, identical after each${extra}`);
+    return true;
+  } catch (e) { console.log(`FAIL ${tag}: ${e.message}`); return false; }
+  finally { await O.close(); await N.close(); }
 }
 
 const off = await startMock({ configured: false }), on = await startMock({ configured: true });
@@ -177,6 +242,11 @@ try {
     if (process.env.ONLY && !process.env.ONLY.split(",").includes(`${lang}/${mode}/${pre}`)) continue;
     (await run(off, on, mode, lang, pre, seed)) ? pass++ : fail++;
   }
+  for (const [lang, mode] of [["en", "off"], ["ar", "off"], ["en", "joined"], ["ar", "joined"]]) {
+    seed++;
+    if (process.env.ONLY && !process.env.ONLY.split(",").includes(`${lang}/${mode}/sweep`)) continue;
+    (await sweep(off, on, mode, lang, seed)) ? pass++ : fail++;
+  }
 } finally { await off.close(); await on.close(); }
-console.log(`\nregression: ${pass} passed, ${fail} failed (${STEPS} random actions per run, original vs new, compared after every action)`);
+console.log(`\nregression: ${pass} passed, ${fail} failed (random walks: ${STEPS} actions each · completion sweeps: all 10 cases each · original vs new compared after every step)`);
 process.exit(fail ? 1 : 0);

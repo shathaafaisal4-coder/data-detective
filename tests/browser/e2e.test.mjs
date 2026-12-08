@@ -376,3 +376,33 @@ test("next day with an expired session and Supabase unreachable: the player and 
     assert.equal(await p.eval(`DDP.state.srv.points`), 190 + 100 + q, "Case 01 (190) + Case 02 (100 + its score)");
   } finally { on.state.down = false; await p.close(); }
 });
+
+/* ===================================================== replays while waiting are merged */
+test("solving the same case twice while Supabase is unreachable sends one completion with the better score", async () => {
+  const p = await launch();
+  try {
+    await p.size(1366, 900);
+    await p.goto(on.url + "/index.html", 2500);
+    await p.waitFor(`document.readyState==='complete' && !!window.DDP`, 30000);
+    const nick = "Replay" + Math.floor(Math.random() * 1e4);
+    assert.equal(await p.eval(`DDP.join(${JSON.stringify(nick)}).then(()=>DDP.state.mode)`), "joined");
+    await p.eval(`DDPUI.close(); 1`);
+    const uid = await uidOf(on, nick);
+    await on.db.transaction(async tx => { await tx.query("set local role authenticated"); await tx.query("select set_config('request.jwt.claims',$1,true)", [JSON.stringify({ sub: uid, role: "authenticated" })]);
+      await tx.query("select public.record_case_complete(0, 90, gen_random_uuid())"); });
+    await rewind(on);
+    await p.eval(`S.done[0]=1; S.unl=2; SAVE(); 1`);
+    on.state.down = true;
+    const qs = [];
+    for (let k = 0; k < 2; k++) { assert.equal(await p.eval(SOLVE(1)), true, "Case 02 solved, play " + (k + 1)); qs.push(await p.eval(`DDRules.quality(C.dim)`)); await sleep(400); }
+    const waiting = await p.eval(`DDP.queue.filter(e=>e.t==='done'&&e.c===1)`);
+    assert.equal(waiting.length, 1, "one waiting completion for Case 02");
+    assert.equal(waiting[0].q, Math.max(...qs), "it carries the better score");
+    on.state.down = false;
+    await p.eval(`dispatchEvent(new Event('online')); 1`);
+    await p.waitFor(`DDP.queue.length===0 && DDP.state.srv && DDP.state.srv.cases_done===2`, 60000);
+    assert.equal(await p.eval(`DDP.state.srv.points`), 190 + 100 + Math.max(...qs));
+    const c1 = (await on.db.query("select completions, best_quality from public.case_progress where player_id=$1 and case_index=1", [uid])).rows[0];
+    assert.equal(c1.best_quality, Math.max(...qs));
+  } finally { on.state.down = false; await p.close(); }
+});

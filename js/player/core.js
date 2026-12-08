@@ -162,6 +162,13 @@
     ev.id = ev.id || uuid(); ev.ts = Date.now();
     if (ev.t === "bd" && Q.some(x => x.t === "bd")) return flushSoon();   // one pending badge sync is enough
     if (ev.t === "start" && Q.some(x => x.t === "start" && x.c === ev.c)) return flushSoon();   // "opened" is activity only: once per case is enough
+    if (ev.t === "done") {
+      // the same case solved again while an earlier solve is still waiting (e.g. replays while offline):
+      // keep ONE event with the better score. The server keeps only the best score anyway, so the result
+      // is identical with fewer calls. Never merge into an event already sent once: the server may have it.
+      const w = Q.find(x => x.t === "done" && x.c === ev.c && !x.sent);
+      if (w) { w.q = w.q == null ? ev.q : ev.q == null ? w.q : Math.max(w.q, ev.q); saveQ(); return flushSoon(); }
+    }
     Q.push(ev); saveQ(); emit("queue", Q.length); flushSoon();
   }
   let timer = null, busy = false, backoff = 0;
@@ -176,6 +183,7 @@
       while (Q.length) {
         const ev = Q[0];
         let r;
+        if (!ev.sent) { ev.sent = 1; saveQ(); }
         try { r = await send(ev); }
         catch (e) {
           if (e.kind === "net") { backoff = Math.min(60000, backoff ? backoff * 2 : 2000); setStatus("offline"); flushSoon(backoff); return; }

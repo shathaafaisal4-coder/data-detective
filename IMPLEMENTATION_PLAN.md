@@ -135,6 +135,9 @@ Cases solved before joining stay solved in the game and on the Journey, marked "
 * **Hooks (observe only):** `start(n)` → case started. `report()` → case completed + Investigation Score (once per play). `SAVE()` → new badges. `rstDo()` → resets the badge counter only.
 * **Order:** the case is always sent before the badges it unlocked.
 * **Outbox (`dd_sync_v1`):** each event is saved locally with a unique id, sent in order, and removed only after the database confirms. If offline, it is sent when the network returns or on the next visit. Sending twice is harmless.
+  * Every server call has a 15-second limit; a stalled connection becomes a retry, never a frozen queue.
+  * A case solved again while an earlier solve of it is still waiting is merged into one event with the better score (never into an event already sent once).
+  * An expired session that cannot be checked (offline, server unreachable) never signs the player out; only a definite "no session" does.
 * **Random numbers:** the game uses `Math.random` for its own sequences. The Supabase library also calls it while loading, which would shift the game's sequence. `isolate.js` gives the library its own generator during loading and `core.js` restores the game's, so the game sees exactly the same numbers as before. The differential regression test proves this (QA report).
 * **Navigation added:** a nickname chip in the header (Journey · Leaderboard · Profile) and links in the sidebar. All existing links stay.
 
