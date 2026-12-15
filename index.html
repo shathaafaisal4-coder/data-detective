@@ -399,20 +399,21 @@ html[lang=ar] .tz-meta b{font-family:Cairo,sans-serif;font-weight:800;font-size:
 .tz-lens{position:absolute;left:40%;top:54%;width:24%;animation:tzBob 4s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
 /* ---- TRAIL ---- */
 .tz-sec{position:relative;margin-top:26px;padding:clamp(22px,3.5vw,40px);border-radius:22px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);background:radial-gradient(circle at 1px 1px,rgba(37,33,59,.12) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,#FFF3DA,#FFF9EF)}
-.tz-sec>header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:22px;background:none;border:0;padding:0;font-size:inherit;color:inherit}
+.tz-sec>header{display:flex;flex-direction:column;align-items:flex-start;gap:10px 24px;margin-bottom:22px;background:none;border:0;padding:0;font-size:inherit;color:inherit}
 .tz-h2{margin:0;font-family:"Bebas Neue",Inter,sans-serif;font-weight:400;font-size:clamp(34px,4.2vw,52px);line-height:.95;letter-spacing:.01em}
 html[lang=ar] .tz-h2{font-family:Cairo,sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.2}
 .tz-sub{margin:0;color:rgba(37,33,59,.72);font-size:15px;max-width:34em}
-.tz-trail{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:8px 0 4px}
-.tz-trail svg.tz-route{position:absolute;left:0;right:0;top:46px;width:100%;height:20px;pointer-events:none}
-.tz-trail svg.tz-route path{stroke:var(--co);stroke-width:2.5;fill:none;stroke-dasharray:6 7}
+.tz-trail{--ob:84px;--gp:10px;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gp);padding:8px 0 4px}
+/* straight dashed route: each stop draws the segment from its own centre to the next stop centre (inline direction, so it follows RTL/LTR) */
+.tz-trail .tz-tag::after{content:"";position:absolute;z-index:0;top:calc(var(--ob)/2 - 1.25px);inset-inline-start:50%;width:calc(100% + var(--gp));height:2.5px;background:repeating-linear-gradient(90deg,var(--co) 0 6px,transparent 6px 13px);pointer-events:none}
+.tz-trail .tz-tag:last-child::after{display:none}
 .tz .tz-tag{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 4px 8px;background:none;border:0;box-shadow:none;color:var(--ink);cursor:pointer;text-align:center;font:inherit}
-.tz-tag .ob{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--cr);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:34px;transition:transform .2s,background .2s,box-shadow .2s}
+.tz-tag .ob{position:relative;z-index:1;display:grid;place-items:center;width:var(--ob);height:var(--ob);flex:none;border-radius:50%;background:var(--cr);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:calc(var(--ob)*.4);transition:transform .2s,background .2s,box-shadow .2s}
 .tz-tag .ob::before{content:"";position:absolute;top:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF9AAE,var(--co) 60%,#8E2438);box-shadow:0 2px 3px rgba(0,0,0,.35)}
 .tz-tag .no{font-size:11px;opacity:.6}
 .tz-tag .nm{font-weight:800;font-size:14px;line-height:1.2}
-.tz-tag:hover .ob{transform:translateY(-4px) rotate(-4deg)}
-.tz-tag.on .ob{background:var(--go);transform:translateY(-6px) scale(1.06);box-shadow:0 8px 0 var(--ink),0 0 0 6px rgba(242,184,75,.35)}
+.tz-tag:hover .ob{transform:translateY(-3px)}
+.tz-tag.on .ob,.tz-tag.on:hover .ob{background:var(--go);transform:none;box-shadow:0 4px 0 var(--ink),0 0 0 6px rgba(242,184,75,.35)}
 .tz-tag.on .nm{color:var(--pu)}
 .tz-dos{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:18px;padding:clamp(18px,3vw,30px);border-radius:16px;background:var(--ink);color:var(--cr);box-shadow:0 18px 40px -18px rgba(37,33,59,.7);overflow:hidden}
 .tz-dos::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(-45deg,var(--go) 0 12px,var(--ink) 12px 24px)}
@@ -586,8 +587,8 @@ html[dir=rtl] .tz-chain::before{transform-origin:right}
 .tz-chain b{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .tz-chain span{font-size:13px;color:rgba(37,33,59,.75);line-height:1.4}
 
-@media(max-width:1000px){.tzh,.tz-dos,.tz-stage{grid-template-columns:minmax(0,1fr)}.tz-scene{min-height:0;padding-bottom:30px}.tz-trail{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.tz-trail svg.tz-route{display:none}}
-@media(max-width:600px){.tz{margin:-4px -4px 12px}.tzh{padding:22px 18px;border-radius:18px}.tz-logo{font-size:clamp(60px,19vw,84px)}html[lang=ar] .tz-logo{font-size:clamp(44px,13vw,60px)}.tz .tz-go{width:100%;justify-content:center;font-size:16px;padding:15px 18px}.tz .tz-ghost{width:100%;justify-content:center}.tz-meta{gap:14px}.tz-meta b{font-size:28px}.tz-tag .ob{width:66px;height:66px;font-size:26px}.tz-tag .nm{font-size:12px}.tz-sec,.tz-band{border-radius:18px}.tz-dos .vis{min-height:160px}.tz-steps .sp span{display:none}.tz-steps .sp.on span{display:block;position:absolute;top:30px;white-space:nowrap}.tz-steps{margin-bottom:14px;min-width:0;max-width:none;flex-basis:100%}.tz-stage{padding:20px 16px 26px}.tz-chain{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.tz-chain::before{display:none}.tz-file{width:92%;margin:-14px auto 0}.tz-scene .tz-col{gap:14px}.tz-lensr{inset-inline-end:-14px;width:52px}.tz-plot{padding:18px 12px 12px}.tz-vs .c{min-width:90px}.tz-sheet{transform:none;padding:24px 12px 12px}.tz-ann{display:table;margin:4px 0 0}.tz-sheet td{height:auto;padding:8px 8px}.tz-sheet th{padding:8px}}
+@media(max-width:1000px){.tzh,.tz-dos,.tz-stage{grid-template-columns:minmax(0,1fr)}.tz-scene{min-height:0;padding-bottom:30px}.tz-trail{--ob:72px;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.tz-trail .tz-tag:nth-child(3n)::after{display:none}}
+@media(max-width:600px){.tz{margin:-4px -4px 12px}.tzh{padding:22px 18px;border-radius:18px}.tz-logo{font-size:clamp(60px,19vw,84px)}html[lang=ar] .tz-logo{font-size:clamp(44px,13vw,60px)}.tz .tz-go{width:100%;justify-content:center;font-size:16px;padding:15px 18px}.tz .tz-ghost{width:100%;justify-content:center}.tz-meta{gap:14px}.tz-meta b{font-size:28px}.tz-trail{--ob:60px}.tz-tag .nm{font-size:12px}.tz-sec,.tz-band{border-radius:18px}.tz-dos .vis{min-height:160px}.tz-steps .sp span{display:none}.tz-steps .sp.on span{display:block;position:absolute;top:30px;white-space:nowrap}.tz-steps{margin-bottom:14px;min-width:0;max-width:none;flex-basis:100%}.tz-stage{padding:20px 16px 26px}.tz-chain{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.tz-chain::before{display:none}.tz-file{width:92%;margin:-14px auto 0}.tz-scene .tz-col{gap:14px}.tz-lensr{inset-inline-end:-14px;width:52px}.tz-plot{padding:18px 12px 12px}.tz-vs .c{min-width:90px}.tz-sheet{transform:none;padding:24px 12px 12px}.tz-ann{display:table;margin:4px 0 0}.tz-sheet td{height:auto;padding:8px 8px}.tz-sheet th{padding:8px}}
 
 /* ===== Level polish (existing palette, flat) ===== */
 .mh .msn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 0}
@@ -848,7 +849,7 @@ ${[[31,10],[77,8],[78,51.75],[25,67.5]].map(p=>`<span class="tz-pin" style="left
 <div class="tz-L" style="--d:40"><div class="tz-lens">${TZL}</div></div>
 </div></div>
 <div class="tz-sec tz-in3"><header><div><span class="tz-kick lat" style="color:#6C3FC5;border-color:#6C3FC5"><i></i>${A("Field manual","دليل الميدان")}</span><h2 class="tz-h2" style="margin-top:12px">${A("How an investigation works","كيف يسير التحقيق")}</h2></div><p class="tz-sub">${A("Six moves, in every case. Click each clue on the trail to open its file.","ست خطوات تتكرر في كل قضية. انقر على أي دليل في المسار لتفتح ملفه.")}</p></header>
-<div class="tz-trail"><svg class="tz-route" viewBox="0 0 600 20" preserveAspectRatio="none"><path d="M50 10 Q100 0 150 10 T250 10 T350 10 T450 10 T550 10"/></svg>${tags.map((t,i)=>`<button class="tz-tag${TS.tr==i?" on":""}" aria-pressed="${TS.tr==i}" onclick="tzTr(${i})"><span class="ob">${t[0]}</span><span class="no lat">0${i+1}</span><span class="nm">${t[1]}</span></button>`).join("")}</div>
+<div class="tz-trail">${tags.map((t,i)=>`<button class="tz-tag${TS.tr==i?" on":""}" aria-pressed="${TS.tr==i}" onclick="tzTr(${i})"><span class="ob">${t[0]}</span><span class="no lat">0${i+1}</span><span class="nm">${t[1]}</span></button>`).join("")}</div>
 <div class="tz-dos" id="tzDos">${tzDos(TS.tr)}</div></div>
 <div class="tz-band tz-in3"><div><h3>${A("Your first case is waiting.","قضيتك الأولى بانتظارك.")}</h3><p>${A("A two-minute training case: spot the clue, inspect it, and prove it.","قضية تدريبية في دقيقتين: التقط الدليل، وافحصه، ثم أثبته.")}</p></div><div class="tz-cta"><button class="tz-go" onclick="tut(1)"><b>${A("▶","◀")}</b>${A("Start the tutorial","ابدأ التدريب التمهيدي")}</button><button class="tz-ghost" onclick="tskip()">${A("Skip to Case 01","انتقل إلى القضية 01")}</button></div></div>
 </section>`}
@@ -3562,7 +3563,6 @@ Send your feedback, or just say hello. It takes a few seconds.|أرسل ملاح
 💬 SEND YOUR FEEDBACK|💬 أرسل ملاحظاتك
 You completed the investigation. Write your feedback below (optional), then choose how to send it.|أنهيت التحقيق. اكتب ملاحظاتك أدناه (اختياري)، ثم اختر طريقة الإرسال.
 Your feedback (optional)|ملاحظاتك (اختياري)
-WhatsApp|واتساب
 Email|البريد الإلكتروني
 Not now|ليس الآن
 ✅ Thank you for your feedback!|✅ شكرًا لملاحظاتك!
@@ -3681,12 +3681,12 @@ function tw(r){if(r.nodeType==3)return tx(r);if(r.nodeType!=1)return;r.querySele
 function lang(l){LG=l;if(C&&C.n==9&&C.st!=null&&document.querySelector("#gdw")&&document.querySelector(".ds"))setTimeout(lv8,0);if(C&&C.n==5&&C.rows&&document.querySelector("#gdw")&&document.querySelector(".ds svg"))pat();document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";try{localStorage.setItem("dd_lang",l)}catch(e){}$("#ov").setAttribute("aria-label",l=="ar"?"التفاصيل":"Details");if(document.querySelector("#m [data-tut]"))tut(TS.s,1);if(document.querySelector("#m [data-fin]"))fin9(1);if(C&&C.n==7&&C.g6!=null&&document.querySelector("#m .q6"))ag();tw(document.body);document.querySelectorAll("#lgb button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l?"true":"false"))}
 $("#lgb").onclick=e=>{let b=e.target.closest("button");if(b&&b.dataset.l!=LG)location.hash="#"+b.dataset.l};onhashchange=()=>lang(location.hash=="#ar"?"ar":"en");
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(tw))).observe(document.body,{childList:true,subtree:true});
-const FBK="dd_fb_v1",FC={em:"shathaafaisal4@gmail.com",ph:"+966532329304",wa:"https://wa.me/966532329304"};/* Restart is always available (approved 2026-12-15): there is no one-playthrough lock. FB = the player submitted feedback on this device; it only controls the thank-you wording. */
+const FBK="dd_fb_v1",FC={em:"shathaafaisal4@gmail.com"};/* Restart is always available (approved 2026-12-15): there is no one-playthrough lock. FB = the player submitted feedback on this device; it only controls the thank-you wording. */
 let FB=false;try{FB=localStorage.getItem(FBK)==="1"}catch(e){}
 function rstUp(){let b=$("#rst");if(!b)return;let t="↺ Restart game";if(b.getAttribute("data-s")!==t){b.setAttribute("data-s",t);b.textContent=t}b.setAttribute("aria-disabled","false")}
 function rstGo(){rstAsk()}
-function fbOpen(){let o=$("#ov");o.innerHTML=`<div class="card pn"><h3>💬 SEND YOUR FEEDBACK</h3><p>You completed the investigation. Write your feedback below (optional), then choose how to send it.</p><textarea id="fbt" rows="4" aria-label="Feedback" placeholder="Your feedback (optional)"></textarea><div class="bar"><button class="pri" onclick="fbSend('wa')">WhatsApp</button><button class="pri" onclick="fbSend('em')">Email</button><button class="alt" onclick="$('#ov').style.display='none'">Not now</button></div><p class="mu sm">${FC.em} · ${FC.ph}</p></div>`;o.style.display="flex";let t=$("#fbt");t&&t.focus()}
-function fbSend(k){let t=(($("#fbt")||{}).value||"").trim(),ar=LG=="ar",h=ar?"ملاحظات على لعبة Data Detective":"Data Detective feedback",m=t||(ar?"مرحبًا، أنهيت لعبة Data Detective.":"Hello, I finished Data Detective."),u=k=="wa"?FC.wa+"?text="+encodeURIComponent(h+"\n"+m):"mailto:"+FC.em+"?subject="+encodeURIComponent(h)+"&body="+encodeURIComponent(m);try{window.open(u,"_blank","noopener")}catch(e){}FB=true;try{localStorage.setItem(FBK,"1")}catch(e){}$("#ov").style.display="none";rstUp();toast("✅ Thank you for your feedback!")}
+function fbOpen(){let o=$("#ov");o.innerHTML=`<div class="card pn"><h3>💬 SEND YOUR FEEDBACK</h3><p>You completed the investigation. Write your feedback below (optional), then choose how to send it.</p><textarea id="fbt" rows="4" aria-label="Feedback" placeholder="Your feedback (optional)"></textarea><div class="bar"><button class="pri" onclick="fbSend('em')">Email</button><button class="alt" onclick="$('#ov').style.display='none'">Not now</button></div><p class="mu sm">${FC.em}</p></div>`;o.style.display="flex";let t=$("#fbt");t&&t.focus()}
+function fbSend(k){let t=(($("#fbt")||{}).value||"").trim(),ar=LG=="ar",h=ar?"ملاحظات على لعبة Data Detective":"Data Detective feedback",m=t||(ar?"مرحبًا، أنهيت لعبة Data Detective.":"Hello, I finished Data Detective."),u="mailto:"+FC.em+"?subject="+encodeURIComponent(h)+"&body="+encodeURIComponent(m);try{window.open(u,"_blank","noopener")}catch(e){}FB=true;try{localStorage.setItem(FBK,"1")}catch(e){}$("#ov").style.display="none";rstUp();toast("✅ Thank you for your feedback!")}
 const SK="dd_progress_v1",OCK="dd_open_v1";let RSM=null;function ocMark(){try{localStorage.setItem(OCK,String(C.n))}catch(e){}}
 function SAVE(){try{localStorage.setItem(SK,JSON.stringify({v:1,done:S.done,bd:[...S.bd],ul:S.ul,xp:S.xp,td:S.td?1:0,ti:S.ti||{},seed:S.seed,t:S.t,hist:S.hist.slice(-40)}))}catch(e){}}
 function LOAD(){try{let r=localStorage.getItem(SK);if(!r)return false;let d=JSON.parse(r),ok=(n,a,b)=>typeof n=="number"&&Number.isFinite(n)&&n>=a&&n<=b;

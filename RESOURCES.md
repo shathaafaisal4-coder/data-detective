@@ -176,8 +176,10 @@ MIS Graduate | Data Analysis | Business Intelligence | Operations · Creator & D
   appears in the game's own text. Bilingual EN/AR by itself; re-renders on language change.
 * Entry points: opening sequence signature (in `fx.js`), sidebar "Creator's File" link and seal card, footer
   signature line + Credits, final creator reveal after the finale (separate from the player's achievement).
-* Dossier sections: Identity (title, role, introduction, idea, purpose), The mind behind the data (MIS · Data Analysis ·
-  Business Intelligence · Operations → interactive learning), Contact (mailto / tel / copy with confirmation), Credits.
-* Contact: `shathaafaisal4@gmail.com`, `+966532329304`. No social links.
+* Dossier sections (five, written in the first person): 1. Who am I? · 2. The idea behind the game · 3. My relationship
+  with data (diagram: Explore ideas · Connect information · Discover patterns · Build experiences → Data Detective) ·
+  4. My message through the game · 5. Contact (email: mailto + copy with confirmation; LinkedIn: open link + copy),
+  with a small Credits strip at the end of Contact.
+* Contact: email `shathaafaisal4@gmail.com` and LinkedIn `https://linkedin.com/in/shatha-faisal-b16a153a4` only. No phone number or WhatsApp.
 * The name is shown in Latin script in both languages (no Arabic spelling was provided).
 * Verified: the same 1,667-step differential test against the original game — 0 differences (EN, AR, motion on).

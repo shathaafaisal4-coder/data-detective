@@ -13,65 +13,73 @@
   const motion = () => !!G && FX.motion();
   const ar = () => html.lang === "ar";
 
-  /* ---------- official identity (exactly as provided) ---------- */
+  /* ---------- identity (only details the creator confirmed; no phone number is published) ---------- */
   const ID = {
     name: "Shatha Faisal Alhujaili",
     NAME: "SHATHA FAISAL ALHUJAILI",
-    title: "MIS Graduate | Data Analysis | Business Intelligence | Operations",
     email: "shathaafaisal4@gmail.com",
-    phone: "0532329304",
-    intl: "+966532329304",
+    linkedin: "https://linkedin.com/in/shatha-faisal-b16a153a4",
     year: 2026,
   };
 
-  /* ---------- copy ---------- */
+  /* ---------- copy: five sections, first person ---------- */
   const TX = {
     en: {
       file: "THE CREATOR'S SECRET FILE", fileAlt: "ملف صاحبة التحقيق",
       open: "Open the Creator's File", link: "Creator's File", close: "Close file",
-      cover: "Case file Nº 00 · Restricted", coverSub: "The Analyst Behind Data Detective",
-      coverHint: "Opening file…", stamp: "THE ANALYST", subject: "Subject",
-      titleL: MAP(ID.title.split(" | ")),
+      cover: "Case file Nº 00 · Restricted", coverSub: "The Creator Behind Data Detective",
+      coverHint: "Opening file…", stamp: "THE CREATOR", subject: "Subject",
       role: "Creator & Developer of Data Detective",
       by: "Created & Developed by",
       sig: `An interactive analytical learning experience created and developed by ${ID.name}.`,
-      tabs: ["Identity", "The mind behind the data", "Contact", "Credits"],
-      introH: "Professional introduction",
-      intro: `<bdi>${ID.name}</bdi> is an MIS graduate focused on data analysis, business intelligence and operations — and the creator and developer of Data Detective.`,
-      ideaH: "The idea", idea: "Every number hides a story. Each case hands you an operational report, a KPI or a chart, and asks one question: what do the numbers really support?",
-      purpH: "The purpose", purp: "To practise the methods of a careful analyst through a game you play, not a lesson you read: check the data, question the obvious, connect the evidence, then decide.",
-      mindH: "The mind behind the data", mindSub: "Four disciplines, brought together in one investigation.",
-      nodes: [["MIS", "Systems that connect people, processes and data."], ["Data Analysis", "Reading what the numbers actually say."], ["Business Intelligence", "Turning findings into decisions."], ["Operations", "Where every decision meets real work."]],
-      core: ["Interactive learning", "Data Detective — learn by investigating."],
-      contactH: "Contact the creator", emailL: "Email", phoneL: "Phone",
-      mail: "Contact by Email", call: "Go to WhatsApp", copyMail: "Copy email", copyPhone: "Copy phone number",
+      tabs: ["Who am I?", "The idea", "Me & data", "My message", "Contact"],
+      whoH: "Who am I?",
+      who: `Hi, I'm <bdi>${ID.name}</bdi>, the creator of Data Detective. I studied Management Information Systems at Taibah University, and my interests sit where data meets design: data analysis, dashboards, and interfaces that make information easy to use. I enjoy exploring ideas and turning them into interactive experiences, and this game is one of them. Thanks for opening my file.`,
+      ideaH: "The idea behind the game", ideaQ: "Every number hides a story.",
+      idea: [["One question in every case", "In Data Detective, that idea becomes a series of cases. Each one hands you an operational report, a KPI or a chart, and asks one question: what do the numbers really support?"],
+        ["A game, not a lesson", "I wanted you to practise the methods of a careful analyst by playing, not by reading: check the data, question the obvious, connect the evidence, then decide."]],
+      mindH: "My relationship with data",
+      mindSub: "For me, working with data means exploring ideas, connecting information and discovering patterns, then turning what I find into an interactive experience. Those four steps are also the heart of this game.",
+      nodes: [["Explore ideas", "Start with a question, not an answer."], ["Connect information", "One clue is rarely the whole story."], ["Discover patterns", "What repeats deserves a closer look."], ["Build experiences", "Turn findings into something people can use."]],
+      core: ["Data Detective", "Learn by investigating."],
+      msgH: "My message through the game",
+      msgQ: "I hope you leave every case a little more curious, and a little harder to fool with numbers.",
+      msg: "A number can be correct and still mislead. An unusual value isn't always a mistake. And a good decision always comes with its evidence. If you finish the game asking yourself what the data really supports, it has done its job.",
+      contactH: "Contact", contactSub: "Questions, ideas or feedback about the game? I'd be happy to hear from you.",
+      emailL: "Email", inL: "LinkedIn",
+      mail: "Send an email", copyMail: "Copy email", openIn: "Open LinkedIn", copyIn: "Copy link",
       copied: "Copied to clipboard", copyFail: "Copy not available — select the text instead",
-      creditsH: "Credits", builtH: "Built with", built: "GSAP · Lottie · tsParticles · Apache ECharts", fontsH: "Typefaces", fonts: "Inter · Cairo · Bebas Neue · Special Elite (SIL Open Font License)",
-      finK: "Credits · The Analyst Behind Data Detective",
+      creditsH: "Credits", builtH: "Built with", built: "GSAP · Lottie · tsParticles · Apache ECharts", fontsH: "Typefaces", fonts: "Inter · Cairo · Bebas Neue · Special Elite", fontsLic: "SIL Open Font License",
+      finK: "Credits · The Creator Behind Data Detective",
       sidebarBy: "Created & developed by",
     },
     ar: {
       file: "ملف صاحبة التحقيق", fileAlt: "THE CREATOR'S SECRET FILE",
       open: "افتح ملف صاحبة التحقيق", link: "ملف صاحبة التحقيق", close: "إغلاق الملف",
-      cover: "ملف القضية رقم 00 · مقيّد", coverSub: "المحللة وراء Data Detective",
-      coverHint: "جارٍ فتح الملف…", stamp: "المحللة", subject: "صاحبة الملف",
-      titleL: MAP(["خرّيجة نظم معلومات إدارية (MIS)", "تحليل البيانات", "ذكاء الأعمال", "العمليات"]),
+      cover: "ملف القضية رقم 00 · مقيّد", coverSub: "صاحبة فكرة Data Detective",
+      coverHint: "جارٍ فتح الملف…", stamp: "صاحبة الفكرة", subject: "صاحبة الملف",
       role: "مبتكِرة ومطوِّرة Data Detective",
       by: "من ابتكار وتطوير",
       sig: `تجربة تعليمية تحليلية تفاعلية من ابتكار وتطوير <bdi>${ID.name}</bdi>.`,
-      tabs: ["الهوية", "العقل وراء البيانات", "التواصل", "الاعتمادات"],
-      introH: "تعريف مهني",
-      intro: `<bdi>${ID.name}</bdi> خرّيجة نظم معلومات إدارية (MIS) تركّز على تحليل البيانات وذكاء الأعمال والعمليات، وهي مبتكِرة Data Detective ومطوِّرته.`,
-      ideaH: "الفكرة", idea: "خلف كل رقم قصة. كل قضية تضع أمامك تقريرًا تشغيليًا أو مؤشر أداء أو رسمًا بيانيًا، وتسألك سؤالًا واحدًا: ما الذي تدعمه الأرقام فعلًا؟",
-      purpH: "الهدف", purp: "التدرّب على منهجية المحلّل الدقيق من خلال لعبة تفاعلية لا درسٍ نظري: افحص البيانات، وشكّك في الواضح، واربط الأدلة، ثم قرّر.",
-      mindH: "العقل وراء البيانات", mindSub: "أربعة تخصصات تجتمع في تحقيق واحد.",
-      nodes: [["نظم المعلومات الإدارية", "أنظمة تربط الناس والعمليات والبيانات."], ["تحليل البيانات", "قراءة ما تقوله الأرقام فعلًا."], ["ذكاء الأعمال", "تحويل النتائج إلى قرارات."], ["العمليات", "حيث يلتقي كل قرار بالعمل الفعلي."]],
-      core: ["التعلّم التفاعلي", "Data Detective — تعلّم عبر التحقيق."],
-      contactH: "تواصل مع المحللة", emailL: "البريد الإلكتروني", phoneL: "الهاتف",
-      mail: "التواصل عبر البريد", call: "الانتقال للواتس", copyMail: "نسخ البريد", copyPhone: "نسخ رقم الهاتف",
+      tabs: ["من أنا؟", "فكرة اللعبة", "علاقتي بالبيانات", "رسالتي", "التواصل"],
+      whoH: "من أنا؟",
+      who: "مرحبًا، أنا شذى فيصل الحجيلي، صاحبة فكرة Data Detective. درستُ نظم المعلومات الإدارية في جامعة طيبة، وتقع اهتماماتي حيث تلتقي البيانات بالتصميم: تحليل البيانات، ولوحات المعلومات، والواجهات التي تجعل المعلومة سهلة الاستخدام. أستمتع باستكشاف الأفكار وتحويلها إلى تجارب تفاعلية، وهذه اللعبة واحدة منها. شكرًا لأنك فتحت ملفي.",
+      ideaH: "الفكرة وراء اللعبة", ideaQ: "خلف كل رقم قصة.",
+      idea: [["سؤال واحد في كل قضية", "في Data Detective تتحوّل هذه الفكرة إلى سلسلة من القضايا. كل قضية تضع أمامك تقريرًا تشغيليًا أو مؤشر أداء أو رسمًا بيانيًا، وتسألك سؤالًا واحدًا: ما الذي تدعمه الأرقام فعلًا؟"],
+        ["لعبة لا درس", "أردتُ أن تتدرّب على منهجية المحلّل الدقيق وأنت تلعب، لا وأنت تقرأ: افحص البيانات، وشكّك في الواضح، واربط الأدلة، ثم قرّر."]],
+      mindH: "علاقتي بالبيانات",
+      mindSub: "بالنسبة لي، العمل مع البيانات يعني أن أستكشف الأفكار، وأربط المعلومات، وأكتشف الأنماط، ثم أحوّل ما أصل إليه إلى تجربة تفاعلية. وهذه الخطوات الأربع هي أيضًا قلب هذه اللعبة.",
+      nodes: [["استكشاف الأفكار", "ابدأ بسؤال، لا بإجابة."], ["ربط المعلومات", "دليل واحد نادرًا ما يروي القصة كلها."], ["اكتشاف الأنماط", "ما يتكرر يستحق نظرة أقرب."], ["بناء التجارب", "حوّل النتائج إلى شيء يمكن استخدامه."]],
+      core: ["Data Detective", "تعلّم عبر التحقيق."],
+      msgH: "رسالتي عبر اللعبة",
+      msgQ: "أتمنى أن تخرج من كل قضية أكثر فضولًا، وأقلّ انخداعًا بالأرقام.",
+      msg: "فالرقم قد يكون صحيحًا ومضلِّلًا في الوقت نفسه، والقيمة غير المعتادة ليست خطأً دائمًا، والقرار الجيد يأتي دائمًا مع دليله. وإن أنهيتَ اللعبة وأنت تسأل نفسك: ما الذي تدعمه البيانات فعلًا؟ فقد أدّت رسالتها.",
+      contactH: "التواصل", contactSub: "لديك سؤال أو فكرة أو ملاحظة عن اللعبة؟ يسعدني أن أسمع منك.",
+      emailL: "البريد الإلكتروني", inL: "LinkedIn",
+      mail: "أرسل بريدًا", copyMail: "نسخ البريد", openIn: "افتح LinkedIn", copyIn: "نسخ الرابط",
       copied: "تم النسخ إلى الحافظة", copyFail: "النسخ غير متاح — حدّد النص يدويًا",
-      creditsH: "الاعتمادات", builtH: "بُنيت باستخدام", built: "GSAP · Lottie · tsParticles · Apache ECharts", fontsH: "الخطوط", fonts: "Inter · Cairo · Bebas Neue · Special Elite (رخصة SIL المفتوحة للخطوط)",
-      finK: "الاعتمادات · المحللة وراء Data Detective",
+      creditsH: "الاعتمادات", builtH: "بُنيت باستخدام", built: "GSAP · Lottie · tsParticles · Apache ECharts", fontsH: "الخطوط", fonts: "Inter · Cairo · Bebas Neue · Special Elite", fontsLic: "رخصة SIL المفتوحة للخطوط",
+      finK: "الاعتمادات · صاحبة فكرة Data Detective",
       sidebarBy: "من ابتكار وتطوير",
     },
   };
@@ -96,9 +104,9 @@
   }
   const ICON = {
     mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="#FFF9EF" stroke="#25213B" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="#6C3FC5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h3l1.5 4-2 1.4a10 10 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 5 5.7 2 2 0 0 1 7 3.5z" fill="#F2B84B" stroke="#25213B" stroke-width="2" stroke-linejoin="round"/></svg>',
     copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     file: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="#F2B84B" stroke="#25213B" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="2.6" fill="#6C3FC5" stroke="#25213B" stroke-width="1.6"/></svg>',
+    li: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#5964E0" stroke="#25213B" stroke-width="2"/><rect x="7" y="10.5" width="2.4" height="6.5" fill="#FFF9EF"/><circle cx="8.2" cy="7.6" r="1.4" fill="#FFF9EF"/><path d="M11.6 17v-6.5h2.3v1a2.6 2.6 0 0 1 4.5 1.8V17h-2.4v-3.3a1.2 1.2 0 0 0-2.4 0V17z" fill="#FFF9EF"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#16A085" stroke="#25213B" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
   // hand-drawn gold underline under the name (stroke drawn on reveal)
@@ -178,6 +186,12 @@
   .nav { position: relative; z-index: 2; display: flex; gap: 6px; padding: 12px 22px 12px; overflow-x: auto; border-bottom: 2px solid #25213B; scrollbar-width: none; }
   .nav button { flex: none; border: 2px solid color-mix(in srgb, #25213B 20%, #fff); background: #fff; color: #25213B; border-radius: 99px; padding: 6px 14px; font-weight: 700; font-size: 13px; transition: background .2s, border-color .2s; }
   .nav button[aria-current=true] { background: #25213B; color: #FFF9EF; border-color: #25213B; }
+  /* small screens: all five tabs visible as a balanced 3 + 2 grid (no sideways scrolling, no clipped labels) */
+  @media (max-width: 600px) {
+    .nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 10px 14px; overflow: visible; }
+    .nav button { grid-column: span 2; min-width: 0; padding: 7px 4px; font-size: 12.5px; line-height: 1.2; white-space: normal; text-align: center; }
+    .nav button:nth-child(n+4) { grid-column: span 3; }
+  }
   .body { position: relative; z-index: 1; flex: 1; overflow: auto; padding: 26px 34px 40px; scroll-behavior: smooth; overscroll-behavior: contain; }
   section { padding: 8px 0 30px; }
   section + section { border-top: 2px dashed color-mix(in srgb, #25213B 16%, #fff); padding-top: 30px; }
@@ -197,8 +211,6 @@
   .name { position: relative; display: inline-block; margin: 2px 0 12px; font: 400 clamp(38px, 6vw, 68px)/.9 "Bebas Neue", Inter, sans-serif; letter-spacing: 2px; direction: ltr; }
   .name .swash { position: absolute; left: -1%; width: 102%; height: 18px; bottom: -14px; }
   .tl { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
-  .tl span { padding: 4px 11px; border-radius: 99px; border: 1.5px solid #25213B; background: #fff; font-size: 12.5px; font-weight: 700; }
-  .tl span:first-child { background: #25213B; color: #FFF9EF; }
   .role { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 10px; background: #6C3FC5; color: #fff; font-weight: 800; font-size: 13.5px; border: 2px solid #25213B; box-shadow: 0 3px 0 #25213B; }
   .stamp { align-self: start; margin-top: 6px; transform: rotate(-9deg); padding: 6px 12px; border: 3px solid #E85D75; color: #E85D75; border-radius: 8px;
            font: 400 22px/1 "Bebas Neue", Inter, sans-serif; letter-spacing: 3px; }
@@ -251,6 +263,18 @@
   .copy .s { width: 60px; }
   .copy b { font: 400 22px/1 "Bebas Neue", Inter, sans-serif; letter-spacing: 1.5px; direction: ltr; }
   .copy small { display: block; font-size: 12.5px; color: color-mix(in srgb, #25213B 66%, #fff); }
+  .notes.one { grid-template-columns: 1fr; }
+  .notes.one .note { font-size: clamp(15px, 1.7vw, 17px); line-height: 1.75; padding: 22px 24px 20px; }
+  .notes.one .note h4 b { color: #FFF9EF; opacity: .7; margin-inline-end: 6px; font-weight: 400; }
+  .notes.two { grid-template-columns: 1fr 1fr; margin-top: 0; }
+  .msg .mt { margin: 0; padding: 0 6px; font-size: 15px; line-height: 1.75; max-width: 760px; }
+  .card .v.url { font-size: clamp(13px, 1.45vw, 16.5px); overflow-wrap: anywhere; }
+  .crs { margin-top: 30px; padding-top: 22px; border-top: 2px dashed color-mix(in srgb, #25213B 28%, #fff); }
+  .crs h4 { margin: 0 0 12px; font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: #6C3FC5; }
+  .crs .cr div { font-size: 12.5px; }
+  .crs .copy { margin-top: 18px; }
+  .crs .copy .s { width: 46px; }
+  .crs .copy b { font-size: 18px; }
 
   /* cover (file-opening) */
   .cover { position: absolute; inset: 0; z-index: 5; border-radius: 6px 18px 18px 18px; background: #F2B84B; border: 2px solid #25213B; display: grid; place-content: center; justify-items: center; text-align: center; gap: 10px;
@@ -274,7 +298,7 @@
   @media (max-width: 820px) {
     .idg { grid-template-columns: 96px 1fr; gap: 18px; }
     .stamp { grid-column: 2; justify-self: start; margin-top: -6px; }
-    .notes, .cc, .cr { grid-template-columns: 1fr; }
+    .notes, .notes.two, .cc, .cr { grid-template-columns: 1fr; }
     .mind { grid-template-columns: 1fr; }
     .mind svg.ln { display: none; }
     .n1, .n2, .n3, .n4, .core { grid-column: 1; grid-row: auto; }
@@ -341,7 +365,7 @@
   let D = null, lastFocus = null, isOpen = false;
   function dossierHTML() {
     const x = t();
-    const tabsIds = ["id", "mind", "ct", "cr"];
+    const tabsIds = ["id", "idea", "mind", "msg", "ct"];
     return `<div class="ov" role="dialog" aria-modal="true" aria-labelledby="dn">
       <div class="bk" data-close></div>
       <div class="stage">
@@ -357,19 +381,21 @@
                   <div class="kick">${esc(x.file)}<span>${esc(x.fileAlt)}</span></div>
                   <div class="sub">${esc(x.subject)}</div>
                   <h2 class="name" id="dn">${ID.NAME}${SWASH}</h2>
-                  <div class="tl">${x.titleL.map(s => `<span>${esc(s)}</span>`).join("")}</div>
                   <span class="role">★ ${esc(x.role)}</span>
                 </div>
                 <div class="stamp">${esc(x.stamp)}</div>
               </div>
-              <div class="notes">
-                <div class="note lead"><h4>${esc(x.introH)}</h4><p>${x.intro}</p></div>
-                <div class="note"><h4>${esc(x.ideaH)}</h4><p>${esc(x.idea)}</p></div>
-                <div class="note"><h4>${esc(x.purpH)}</h4><p>${esc(x.purp)}</p></div>
+              <div class="notes one">
+                <div class="note lead"><h4><b class="lat">01</b> ${esc(x.whoH)}</h4><p>${x.who}</p></div>
               </div>
             </section>
+            <section id="s-idea">
+              <div class="h"><b>02</b><h3>${esc(x.ideaH)}</h3></div>
+              <p class="sigq">${esc(x.ideaQ)}</p>
+              <div class="notes two">${x.idea.map(n => `<div class="note"><h4>${esc(n[0])}</h4><p>${esc(n[1])}</p></div>`).join("")}</div>
+            </section>
             <section id="s-mind">
-              <div class="h"><b>02</b><h3>${esc(x.mindH)}</h3></div>
+              <div class="h"><b>03</b><h3>${esc(x.mindH)}</h3></div>
               <p class="mind-sub">${esc(x.mindSub)}</p>
               <div class="mind">
                 <svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -379,24 +405,28 @@
                 <div class="core"><div class="sl">${seal()}</div><b>${esc(x.core[0])}</b><p>${esc(x.core[1])}</p></div>
               </div>
             </section>
+            <section id="s-msg">
+              <div class="h"><b>04</b><h3>${esc(x.msgH)}</h3></div>
+              <div class="msg"><p class="sigq">${esc(x.msgQ)}</p><p class="mt">${esc(x.msg)}</p></div>
+            </section>
             <section id="s-ct">
-              <div class="h"><b>03</b><h3>${esc(x.contactH)}</h3></div>
+              <div class="h"><b>05</b><h3>${esc(x.contactH)}</h3></div>
+              <p class="mind-sub">${esc(x.contactSub)}</p>
               <div class="cc">
                 <div class="card"><div class="lb">${ICON.mail}${esc(x.emailL)}</div><span class="v">${ID.email}</span>
                   <div class="acts"><a class="btn p" href="mailto:${ID.email}">${esc(x.mail)}</a><button class="btn" type="button" data-copy="${ID.email}">${ICON.copy}${esc(x.copyMail)}</button></div></div>
-                <div class="card"><div class="lb">${ICON.phone}${esc(x.phoneL)}</div><span class="v">${ID.intl}</span>
-                  <div class="acts"><a class="btn p" href="https://wa.me/966532329304" target="_blank" rel="noopener">${esc(x.call)}</a><button class="btn" type="button" data-copy="${ID.intl}">${ICON.copy}${esc(x.copyPhone)}</button></div></div>
+                <div class="card"><div class="lb">${ICON.li}${esc(x.inL)}</div><span class="v url">${ID.linkedin.replace(/^https:\/\//, "")}</span>
+                  <div class="acts"><a class="btn p" href="${ID.linkedin}" target="_blank" rel="noopener">${esc(x.openIn)}</a><button class="btn" type="button" data-copy="${ID.linkedin}">${ICON.copy}${esc(x.copyIn)}</button></div></div>
               </div>
-            </section>
-            <section id="s-cr">
-              <div class="h"><b>04</b><h3>${esc(x.creditsH)}</h3></div>
-              <p class="sigq">${x.sig}</p>
-              <div class="cr">
-                <div><small>${esc(x.by)}</small><span class="lat">${ID.name}</span><br>${esc(x.role)}</div>
-                <div><small>${esc(x.builtH)}</small><span class="lat">${esc(x.built)}</span></div>
-                <div><small>${esc(x.fontsH)}</small>${esc(x.fonts)}</div>
+              <div class="crs" id="s-cr">
+                <h4>${esc(x.creditsH)}</h4>
+                <div class="cr">
+                  <div><small>${esc(x.by)}</small><span class="lat">${ID.name}</span><br>${esc(x.role)}</div>
+                  <div><small>${esc(x.builtH)}</small><span class="lat">${esc(x.built)}</span></div>
+                  <div><small>${esc(x.fontsH)}</small><bdi class="lat">${esc(x.fonts)}</bdi><br>${esc(x.fontsLic)}</div>
+                </div>
+                <div class="copy"><span class="s">${seal()}</span><span><b>© ${ID.year} ${ID.NAME}</b><small>${esc(x.role)}</small></span></div>
               </div>
-              <div class="copy"><span class="s">${seal()}</span><span><b>© ${ID.year} ${ID.NAME}</b><small>${esc(x.role)}</small></span></div>
             </section>
           </div>
           <div class="ok" role="status" aria-live="polite"></div>
@@ -435,18 +465,24 @@
     const r = D.root, body = r.querySelector(".body");
     const secs = [...r.querySelectorAll("section")];
     body.addEventListener("scroll", () => {
+      if (D.pin) return;   // a tab/link was chosen: keep it highlighted until the reader scrolls by hand
       const top = body.getBoundingClientRect().top + 90;
       let cur = secs[0];
       secs.forEach(s => { if (s.getBoundingClientRect().top <= top) cur = s; });
       if (body.scrollTop + body.clientHeight >= body.scrollHeight - 4) cur = secs[secs.length - 1];   // reached the end
       r.querySelectorAll(".nav button").forEach(b => b.setAttribute("aria-current", String("s-" + b.dataset.go === cur.id)));
     }, { passive: true });
+    const unpin = () => { D.pin = null; };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(ev => body.addEventListener(ev, unpin, { passive: true }));
   }
   function goTo(id, instant) {
     const r = D.root, body = r.querySelector(".body"), s = r.getElementById("s-" + id);
     if (!s) return;
-    body.scrollTo({ top: s.offsetTop - 10, behavior: instant || !motion() ? "auto" : "smooth" });
-    r.querySelectorAll(".nav button").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === id)));
+    const bb = body.getBoundingClientRect(), k = body.offsetHeight / (bb.height || 1);   // undo the opening animation scale
+    const top = (s.getBoundingClientRect().top - bb.top) * k + body.scrollTop - 10;
+    body.scrollTo({ top, behavior: instant || !motion() ? "auto" : "smooth" });
+    const tab = (s.closest("section") || s).id.slice(2); D.pin = tab;
+    r.querySelectorAll(".nav button").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === tab)));
   }
 
   function open(section = "id", from) {
@@ -478,7 +514,6 @@
     tl.from(r.querySelectorAll(".kick, .sub"), { y: 10, autoAlpha: 0, stagger: .07, duration: .4 }, at)
       .fromTo(r.querySelector(".name"), { clipPath: ar() ? "inset(-20% 0 -40% 100%)" : "inset(-20% 100% -40% 0)" }, { clipPath: "inset(-20% 0% -40% 0%)", duration: .8, ease: "power3.inOut", clearProps: "clipPath" }, at + .1)
       .fromTo(r.querySelector(".name .swash path"), { strokeDasharray: 320, strokeDashoffset: 320 }, { strokeDashoffset: 0, duration: .9, ease: "power2.inOut" }, at + .55)
-      .from(r.querySelectorAll(".tl span"), { y: 8, autoAlpha: 0, stagger: .05, duration: .35 }, at + .45)
       .from(r.querySelector(".role"), { scale: .85, autoAlpha: 0, duration: .45, ease: "back.out(2)" }, at + .7)
       .fromTo(seal0, { scale: 1.9, rotation: -30, autoAlpha: 0 }, { scale: 1, rotation: -8, autoAlpha: 1, duration: .5, ease: "back.out(1.4)" }, at + .8)
       .add(() => { const [x, y] = ctr(seal0); FX.burstAt(x, y, .9); FX.play("badge"); }, at + 1.05)
@@ -558,7 +593,7 @@
         <div class="k">${esc(t().finK)}</div>
         <div class="by">${esc(t().by)}</div>
         <div class="nm">${ID.NAME}${SWASH}</div>
-        <div class="ti"><bdi>${esc(ID.title)}</bdi></div>
+        <div class="ti">${esc(t().role)}</div>
         <p class="sgl">${t().sig}</p>
         <button class="btn g" type="button">${ICON.file}${esc(t().open)}</button></div></div>`);
     F.root.addEventListener("click", e => e.target.closest("button") && open("id", e.target.closest("button")));

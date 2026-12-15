@@ -245,6 +245,7 @@
     // footer + stamp
     const dt = new Date(Math.max(...Object.values(R.c).map(r => r.d || 0), 0) || Date.now());
     x.fillStyle = INK; x.globalAlpha = .7; x.font = body(17, 500);
+    x.fillStyle = PU; x.font = body(17, 800); x.fillText("★ " + T("In-game achievement", "إنجاز داخل اللعبة"), L, 600); x.fillStyle = INK; x.font = body(17, 500);
     x.fillText(T("Issued", "تاريخ الإصدار:") + " " + dt.toLocaleDateString(A ? "ar-u-ca-gregory-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric" }) + "  ·  DATA DETECTIVE", L, 628); x.globalAlpha = 1;
     // approval seal of the creator: rosette medallion + double-bordered plate, deep purple ink
     x.save(); x.translate(A ? 180 : W - 180, 608); x.rotate(-0.04); x.globalAlpha = .95;
