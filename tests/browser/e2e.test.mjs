@@ -52,7 +52,7 @@ test("not configured: the game runs exactly as before, new screens degrade hones
     assert.match(await p.eval(`document.querySelector('.ddp-chip').shadowRoot.textContent`), /Journey/);
     await sideClick(p, "journey"); await sleep(600);
     const t = await overlayText(p);
-    assert.match(t, /YOUR PATH TO MASTER DETECTIVE/i); assert.match(t, /Data Crime Scene/); assert.match(t, /Points: offline/);
+    assert.match(t, /YOUR PATH TO MASTER DATA DETECTIVE/i); assert.match(t, /Data Crime Scene/); assert.match(t, /Points: offline/);
     assert.equal(await p.eval(`${ov}.querySelectorAll('.st').length`), 8, "eight level stations");
     assert.equal(await p.eval(`${ov}.querySelectorAll('.st.cur').length`), 1);
     assert.equal(await p.eval(`document.querySelector('.app').hasAttribute('inert')`), true, "game is inert behind the panel");
@@ -67,7 +67,7 @@ test("not configured: the game runs exactly as before, new screens degrade hones
     await p.goto(off.url + "/index.html#ar", 3000);
     await sideClick(p, "journey"); await sleep(600);
     assert.equal(await p.eval(`document.querySelector('.ddp-ui').getAttribute('dir')`), "rtl");
-    assert.match(await overlayText(p), /طريقك إلى المحقق الأعلى/);
+    assert.match(await overlayText(p), /طريقك إلى رتبة كبير محققي البيانات/);
     assert.match(await overlayText(p), /مسرح جريمة البيانات/);
     await p.shotPanel(join(OUT, "offline-journey-ar.png"), ov);
     noErrors(p, "offline mode");

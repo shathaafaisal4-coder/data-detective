@@ -44,6 +44,30 @@ test("level grouping matches the game's level labels (LB)", () => {
   assert.equal(R.LEVELS, 8); assert.equal(R.CASES, 10);
 });
 
+// the game's own rank(), evaluated from its source line with a stand-in S
+const rankLine = html.split("\n").find(l => l.startsWith("const RK="));
+const gameRank = done => new Function("S", rankLine.replace(/^const /, "let ") + "; return rank();")({ done });
+const viewsJs = readFileSync(join(root, "js", "player", "views.js"), "utf8");
+const RANK_T = new Function("return " + viewsJs.match(/const RANK_T = (\[[\s\S]*?\]\]);/)[1])();
+
+test("rank is earned on level completion: none before Level 01, MASTER only after Level 08", () => {
+  const RK = new Function("return " + rankLine.match(/^const RK=(\[.*?\])/)[1])();
+  assert.equal(RK.length, 8);
+  // every reachable progress state (cases solved in order)
+  for (const done of reachable) {
+    const levelsDone = [...Array(8).keys()].filter(l => R.casesOfLevel(l + 1).every(c => done[c])).length;
+    assert.equal(gameRank(done), levelsDone ? RK[levelsDone - 1] : "NO RANK YET", `done=${done.join("")}`);
+    assert.equal(R.levels(done).levelsDone, levelsDone);
+  }
+  const upTo = k => [...Array(10)].map((_, i) => (i < k ? 1 : 0));
+  assert.equal(gameRank(upTo(2)), "NO RANK YET", "Cases 01–02 only: Level 01 not complete");
+  assert.equal(gameRank(upTo(3)), "DATA ROOKIE", "Level 01 complete");
+  assert.equal(gameRank(upTo(9)), "CASE SPECIALIST", "Level 07 complete: not Master yet");
+  assert.equal(gameRank(upTo(10)), "MASTER DATA DETECTIVE", "Level 08 complete");
+  // the Journey's rank per level (views.js rankTitle) names the same rank in the same order
+  assert.deepEqual(RANK_T.map(r => r[0]), RK);
+});
+
 test("badge ids are exactly the game's BD table", () => {
   assert.deepEqual([...R.BADGES].sort(), Object.keys(BD).sort());
 });

@@ -56,25 +56,25 @@
   /* ---------------- the game's real structure (titles in both languages) ---------------- */
   const CASE_T = [["Data Crime Scene", "مسرح جريمة البيانات"], ["The Misleading KPI", "المؤشر المضلِّل"], ["The Visualization Trap", "فخ التصوير البياني"],
     ["The Hidden Outlier", "القيمة الشاذة المخفية"], ["The Case of the Connected Clues", "قضية الأدلة المترابطة"], ["The Pattern Behind the Numbers", "النمط خلف الأرقام"],
-    ["The Unexpected Drop", "الانخفاض غير المتوقع"], ["The Case of the Delayed Operations", "قضية العمليات المتأخرة"], ["The Multiple Cases Incident", "حادثة القضايا المتعددة"],
+    ["The Unexpected Drop", "الانخفاض غير المتوقع"], ["The Case of the Delayed Operations", "قضية العمليات المتأخرة"], ["The Three Files Incident", "حادثة الملفات الثلاثة"],
     ["The Truth Behind the Numbers", "الحقيقة وراء الأرقام"]];
-  const RANK_T = [["DATA ROOKIE", "محقق مبتدئ"], ["DATA SCOUT", "كشّاف بيانات"], ["CLUE HUNTER", "صائد الأدلة"], ["PATTERN DETECTIVE", "محقق الأنماط"],
-    ["DATA INVESTIGATOR", "المحقق التحليلي"], ["ANALYTICAL AGENT", "العميل التحليلي"], ["CASE SPECIALIST", "متخصص القضايا"], ["MASTER DATA DETECTIVE", "المحقق الأعلى للبيانات"]];
-  const BADGE_T = { sharp: ["SHARP EYES", "عين حادة", "eye"], hunter: ["CLUE HUNTER", "صائد الأدلة", "link"], pattern: ["PATTERN DETECTIVE", "محقق الأنماط", "chart"],
-    investigator: ["DATA INVESTIGATOR", "المحقق التحليلي", "search"], agent: ["ANALYTICAL AGENT", "العميل التحليلي", "bolt"], specialist: ["CASE SPECIALIST", "متخصص القضايا", "star"],
-    master: ["MASTER DATA DETECTIVE", "المحقق الأعلى للبيانات", "crown"], eye: ["EAGLE EYE", "عين الصقر", "eye"], pat: ["PATTERN HUNTER", "صائد الأنماط", "chart"],
+  const RANK_T = [["DATA ROOKIE", "المحقق المبتدئ"], ["DATA SCOUT", "مستكشف البيانات"], ["CLUE HUNTER", "متتبّع الأدلة"], ["PATTERN DETECTIVE", "محقق الأنماط"],
+    ["DATA INVESTIGATOR", "المحقق التحليلي"], ["ANALYTICAL AGENT", "الخبير التحليلي"], ["CASE SPECIALIST", "متخصص القضايا"], ["MASTER DATA DETECTIVE", "كبير محققي البيانات"]];
+  const BADGE_T = { sharp: ["SHARP EYES", "عين ثاقبة", "eye"], hunter: ["CLUE HUNTER", "متتبّع الأدلة", "link"], pattern: ["PATTERN DETECTIVE", "محقق الأنماط", "chart"],
+    investigator: ["DATA INVESTIGATOR", "المحقق التحليلي", "search"], agent: ["ANALYTICAL AGENT", "الخبير التحليلي", "bolt"], specialist: ["CASE SPECIALIST", "متخصص القضايا", "star"],
+    master: ["MASTER DATA DETECTIVE", "كبير محققي البيانات", "crown"], eye: ["EAGLE EYE", "عين الصقر", "eye"], pat: ["PATTERN HUNTER", "صائد الأنماط", "chart"],
     det: ["DATA DETECTIVE", "محقق البيانات", "file"], fast: ["FAST INVESTIGATOR", "المحقق السريع", "clock"], conn: ["MASTER CONNECTOR", "خبير الربط", "link"] };
   const caseTitle = c => {
     if (inGame && typeof CASES !== "undefined" && CASES[c]) { const en = CASES[c].name.split(" · ")[1] || CASE_T[c][0]; return ar() ? (tr(en) !== en ? tr(en) : CASE_T[c][1]) : en; }
     return T(CASE_T[c][0], CASE_T[c][1]);
   };
-  const levelTitle = l => (l === 1 ? T("Three training cases", "ثلاث قضايا تدريبية") : caseTitle(l + 1));
+  const levelTitle = l => (l === 1 ? T("Three cases", "ثلاث قضايا") : caseTitle(l + 1));
   const rankTitle = l => T(RANK_T[l - 1][0], RANK_T[l - 1][1]);
   const badgeName = id => (BADGE_T[id] ? T(BADGE_T[id][0], BADGE_T[id][1]) : id);
   const badgeDesc = id => (inGame && typeof BD !== "undefined" && BD[id] ? tr(BD[id][2]) : "");
   const mission = c => (inGame && typeof MS !== "undefined" && MS[c] ? tr(MS[c]) : "");
-  const caseLabel = c => (c <= 2 ? T("Case ", "القضية ") + n2(c + 1) : T("Level ", "المستوى ") + n2(c - 1));
-  const gameRank = () => { try { if (typeof rank === "function") { const en = rank(); const i = RANK_T.findIndex(r => r[0] === en); return i >= 0 ? T(RANK_T[i][0], RANK_T[i][1]) : tr(en); } } catch (e) { } return null; };
+  const caseLabel = c => T("Level ", "المستوى ") + n2(R.levelOfCase(c)) + " · " + T("Case ", "القضية ") + n2(c + 1);
+  const gameRank = () => { try { if (typeof rank === "function") { const en = rank(); if (en === "NO RANK YET") return T("No rank yet", "لا رتبة بعد"); const i = RANK_T.findIndex(r => r[0] === en); return i >= 0 ? T(RANK_T[i][0], RANK_T[i][1]) : tr(en); } } catch (e) { } return null; };
 
   /* ---------------- avatars ---------------- */
   const AVC = ["#F2B84B", "#16A085", "#E85D75", "#5964E0", "#F28C28", "#6C3FC5"];
@@ -163,7 +163,7 @@
   function topbar() {
     if (view === "entry") return "";
     const tab = (k, icon, label) => `<button class="tab" type="button" data-act="go" data-v="${k}" ${view === k ? 'aria-current="page"' : ""}>${ic(icon, "sm")} ${label}</button>`;
-    const tabs = (inGame ? tab("journey", "map", T("Journey", "مسار التقدم")) : "") + tab("board", "board", T("Leaderboard", "الترتيب العام")) + tab("profile", "user", T("My profile", "ملفي"));
+    const tabs = (inGame ? tab("journey", "map", T("Journey", "مسار التقدم")) : "") + tab("board", "board", T("Leaderboard", "الترتيب العام")) + tab("profile", "user", T("Player profile", "ملف اللاعب"));
     const right = pageMode
       ? `<div class="lgs" role="group" aria-label="Language / اللغة"><button type="button" data-act="lang" data-l="ar" aria-pressed="${ar()}" lang="ar">AR</button><button type="button" data-act="lang" data-l="en" aria-pressed="${!ar()}" lang="en">EN</button></div><a class="btn sm pri" href="index.html">${ic("play", "sm flip")} ${T("Play the game", "العب الآن")}</a>`
       : `<button class="x" type="button" data-act="close" aria-label="${T("Back to the game", "العودة إلى اللعبة")}" title="${T("Back to the game", "العودة إلى اللعبة")}">${ic("x")}</button>`;
@@ -310,10 +310,10 @@
   const MSGS = [
     [0, ["Every number hides a story. Your first case is waiting.", "خلف كل رقم قصة. قضيتك الأولى بانتظارك."]],
     [1, ["First clue found. Keep the investigation going.", "وجدت الدليل الأول. واصل التحقيق."]],
-    [3, ["Training complete. The real cases start now.", "اكتمل التدريب. القضايا الحقيقية تبدأ الآن."]],
+    [3, ["Level 01 complete. The bigger cases start now.", "اكتمل المستوى 01. القضايا الأكبر تبدأ الآن."]],
     [5, ["The clues are starting to connect.", "بدأت الأدلة تترابط."]],
     [7, ["Halfway through the files. Your instincts are sharpening.", "تجاوزت نصف الملفات. حدسك يزداد حدّة."]],
-    [9, ["One case left between you and Master Detective.", "قضية واحدة تفصلك عن لقب المحقق الأعلى."]],
+    [9, ["One case left between you and the rank of Master Data Detective.", "قضية واحدة تفصلك عن رتبة كبير محققي البيانات."]],
     [10, ["Every case closed. You found the truth behind the numbers.", "أغلقت كل القضايا. وجدت الحقيقة وراء الأرقام."]],
   ];
   VIEWS.journey = {
@@ -345,7 +345,7 @@
         }
         if (state === "cur" && l !== 1) body += `<p class="desc">${esc(mission(curCase))}</p>`;
         if (state === "cur") body += `<div class="foot"><span class="chip pu">${ic("pin", "sm")} ${T("You are here", "أنت هنا")}</span><button class="btn pri sm" type="button" data-act="play" data-c="${curCase}">${inCase ? T("Back to case", "عُد إلى القضية") : T("Open case", "افتح القضية")} ${ic("arrow", "sm flip")}</button></div>`;
-        if (state === "next" || state === "lock") body += `<div class="unl">${ic("lock", "sm")} ${l === 2 ? T("Unlocks when you solve Cases 01–03", "يُفتح بعد حل القضايا 01–03") : T("Unlocks when you solve Level ", "يُفتح بعد حل المستوى ") + n2(l - 1)}</div>`;
+        if (state === "next" || state === "lock") body += `<div class="unl">${ic("lock", "sm")} ${l === 2 ? T("Unlocks when you solve Cases 01–03", "يُفتح بعد حل القضايا 01–03") : T("Unlocks when you complete Level ", "يُفتح بعد إكمال المستوى ") + n2(l - 1)}</div>`;
         if (state === "done") {
           const s = cs.map(caseStatus), cnt = s.filter(x => x.counted).length;
           const sync = !joined ? `<span class="sync off">${ic("file", "sm")} ${T("Saved on this device", "محفوظة على هذا الجهاز")}</span>`
@@ -357,7 +357,7 @@
         stations.push(`<li class="st ${state}" style="--i:${l - 1}">
           <span class="pin" aria-hidden="true">${pinIn}</span>
           <div class="card box">
-            ${state === "done" ? `<span class="stamp2 stampf" aria-hidden="true">${T("CASE CLOSED", "قضية مغلقة")}</span>` : ""}
+            ${state === "done" ? `<span class="stamp2 stampf" aria-hidden="true">${T("LEVEL COMPLETE", "مستوى مكتمل")}</span>` : ""}
             <div class="lv">${T("LEVEL ", "المستوى ")}${n2(l)}<span class="sr"> · ${state === "done" ? T("completed", "مكتمل") : state === "cur" ? T("current", "الحالي") : T("locked", "مقفل")}</span></div>
             <h3>${esc(levelTitle(l))}</h3>
             <span class="rk">${ic("star", "sm")} ${state === "done" ? T("Rank earned: ", "الرتبة المكتسبة: ") : T("Rank to earn: ", "الرتبة القادمة: ")}${rankTitle(l)}</span>
@@ -376,7 +376,7 @@
         </div>
         <div>
           <div class="eyebrow">${T("Investigation journey", "مسار التحقيق")}</div>
-          <h1 id="ddp-jh" class="disp">${T("Your path to Master Detective", "طريقك إلى المحقق الأعلى")}</h1>
+          <h1 id="ddp-jh" class="disp">${T("Your path to Master Data Detective", "طريقك إلى رتبة كبير محققي البيانات")}</h1>
           <p class="msg">${msg}</p>
           <div class="meta">${gr ? `<span class="chip">${ic("star", "sm")} ${esc(gr)}</span>` : ""}${pointsChip}<span class="chip">${ic("layers", "sm")} ${L.levelsDone}/8 ${T("levels", "مستويات")}</span></div>
         </div>
@@ -391,7 +391,7 @@
       <div class="card finale${L.allDone ? " won" : ""}" style="margin-top:6px">
         ${ic("crown", "crown")}
         <div class="disp">${L.allDone ? T("Investigation complete", "اكتمل التحقيق") : T("Final report", "التقرير النهائي")}</div>
-        <p class="mu" style="margin-top:6px">${L.allDone ? T("You earned the title Master Data Detective.", "حصلت على لقب المحقق الأعلى للبيانات.") : T("Solve Level 08 to unlock the finale and your Detective Credential.", "حُلّ المستوى 08 لفتح الخاتمة وبطاقة المحقق.")}</p>
+        <p class="mu" style="margin-top:6px">${L.allDone ? T("You earned the rank Master Data Detective.", "حصلت على رتبة كبير محققي البيانات.") : T("Complete Level 08 to unlock the finale and your Detective Credential.", "أكمل المستوى 08 لفتح الخاتمة وبطاقة اعتماد المحقق.")}</p>
       </div>`;
     },
     after(anim) {
@@ -552,7 +552,7 @@
         <div class="card stat hl" style="padding:12px"><div class="k">${T("Rank", "الترتيب")}</div><div class="v">${p.rank != null ? "#" + p.rank : "–"}</div></div>
         <div class="card stat" style="padding:12px"><div class="k">${T("Points", "النقاط")}</div><div class="v">${fmt(p.points)}</div></div>
         <div class="card stat" style="padding:12px"><div class="k">${T("Levels", "المستويات")}</div><div class="v">${p.levels_done}<small>/8</small></div></div></div>
-      <p class="mu" style="font-size:13.5px;margin-bottom:8px"><b>${T("Highest level: ", "أعلى مستوى: ")}</b>${p.highest_level ? n2(p.highest_level) + " · " + rankTitle(p.highest_level) : "–"}</p>
+      <p class="mu" style="font-size:13.5px;margin-bottom:8px"><b>${T("Highest level: ", "أعلى مستوى: ")}</b>${p.highest_level ? n2(p.highest_level) : "–"}</p>
       <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px" aria-label="${T("Cases solved", "القضايا المحلولة")}">${Array.from({ length: 10 }, (_, c) => `<span class="chip${solved.has(c) ? " em" : ""}" style="padding:2px 8px" title="${esc(caseTitle(c))}${solved.has(c) && solved.get(c) != null ? " · " + solved.get(c) + "%" : ""}">${solved.has(c) ? ic("check", "sm") : ""}${n2(c + 1)}</span>`).join("")}</div>
       <div class="badges" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${(p.badges || []).length ? p.badges.map((b, i) => `<div class="badge" style="--i:${i}"><div class="bi">${ic(BADGE_T[b] ? BADGE_T[b][2] : "star")}</div>${badgeName(b)}</div>`).join("") : `<p class="mu" style="font-size:13.5px">${T("No badges yet.", "لا شارات بعد.")}</p>`}</div>
       <p class="mu" style="font-size:12.5px;margin-top:14px">${ic("clock", "sm")} ${T("Last active: ", "آخر نشاط: ")}${p.last_active ? fmtDate(p.last_active) : T("Not available", "غير متاح")}</p>
@@ -643,7 +643,7 @@
   function rulesDlg() {
     dlg(`<h2>${T("How points and ranking work", "كيف تُحسب النقاط والترتيب")}</h2>
       <ul style="padding-inline-start:20px;margin:10px 0;display:grid;gap:8px;font-size:14.5px">
-        <li>${T("<b>100 points</b> the first time you solve each of the 10 case files. Replays never add these again.", "<b>100 نقطة</b> عند حل كل ملف من ملفات القضايا العشرة لأول مرة. إعادة اللعب لا تضيفها مرة أخرى.")}</li>
+        <li>${T("<b>100 points</b> the first time you solve each of the 10 cases. Replays never add these again.", "<b>100 نقطة</b> عند حل كل قضية من القضايا العشر لأول مرة. إعادة اللعب لا تضيفها مرة أخرى.")}</li>
         <li>${T("<b>Up to 100 more</b> per case: your <b>best</b> Investigation Score (0–100%), not your last. Replaying can only raise it.", "<b>حتى 100 نقطة إضافية</b> لكل قضية: <b>أفضل</b> درجة تحقيق لك (0–100%)، لا آخر محاولة. إعادة اللعب ترفعها فقط.")}</li>
         <li>${T("The Investigation Score is the average of the skill scores shown in each case's debrief (accuracy, observation, efficiency…).", "درجة التحقيق هي متوسط درجات المهارات المعروضة في تقرير كل قضية (الدقة، الملاحظة، الكفاءة…).")}</li>
         <li>${T("Maximum: <b>2,000 points</b>. Badges are achievements and give no points.", "الحد الأقصى: <b>2,000 نقطة</b>. الشارات إنجازات ولا تمنح نقاطًا.")}</li>
@@ -735,7 +735,7 @@
         H.box.innerHTML = `<div class="anchor">${btn}<div class="card menu" role="menu" ${menuOpen ? "" : "hidden"}>
           ${joined ? `<div class="hd"><b>${esc(st.nick)}</b><span class="mu">${pts != null ? fmt(pts) + " " + T("points", "نقطة") : ""}${st.srv && st.srv.rank != null ? " · #" + st.srv.rank : ""}</span></div>` : ""}
           ${!joined && P.configured ? item("join", "trophy", T("Join the leaderboard", "انضم إلى الترتيب العام")) : ""}
-          ${item("journey", "map", T("My journey", "مسار التقدم"))}${item("board", "board", T("Leaderboard", "الترتيب العام"))}${item("profile", "user", T("My profile", "ملفي"))}</div></div>`;
+          ${item("journey", "map", T("My journey", "مسار التقدم"))}${item("board", "board", T("Leaderboard", "الترتيب العام"))}${item("profile", "user", T("Player profile", "ملف اللاعب"))}</div></div>`;
       };
       const setMenu = v => { menuOpen = v; chip.draw(); if (v) { const f = H.root.querySelector(".menu button"); f && f.focus(); } };
       H.root.addEventListener("click", e => {

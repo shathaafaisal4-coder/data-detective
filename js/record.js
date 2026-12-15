@@ -127,10 +127,10 @@
   function stamp(n, score, errs, secs, promo) {
     let el = document.getElementById("dd-cc");
     if (!el) { el = document.createElement("div"); el.id = "dd-cc"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); el.addEventListener("click", closeStamp); }
-    el.innerHTML = `<div class="cc"><div class="tab">${esc(lvl(n))}</div><span class="ey">${T("CASE FILE", "ملف القضية")} · ${String(n + 1).padStart(2, "0")}/10</span><h3>${esc(caseName(n))}</h3>
-      <div class="st">${score != null ? `<div><b>${score}%</b><small>${T("Investigation score", "درجة التحقيق")}</small></div>` : ""}<div><b>${errs}</b><small>${T("Errors recorded", "أخطاء مسجّلة")}</small></div>${secs != null ? `<div><b>${mmss(secs)}</b><small>${T("Time on case", "الوقت على القضية")}</small></div>` : ""}</div>
+    el.innerHTML = `<div class="cc"><div class="tab">${esc(lvl(n))}</div><span class="ey">${T("Case", "القضية")} ${String(n + 1).padStart(2, "0")} ${T("of", "من")} 10</span><h3>${esc(caseName(n))}</h3>
+      <div class="st">${score != null ? `<div><b>${score}%</b><small>${T("Investigation score", "درجة التحقيق")}</small></div>` : ""}<div><b>${errs}</b><small>${T("Errors recorded", "أخطاء مسجّلة")}</small></div>${secs != null ? `<div><b>${mmss(secs)}</b><small>${T("Time on case", "مدة العمل على القضية")}</small></div>` : ""}</div>
       <div class="sk">🎯 ${T("Skill trained", "المهارة المكتسبة")}: <b>${esc(T(SK[n][0], SK[n][1]))}</b></div>
-      ${promo ? `<div class="pm"><small>${T("PROMOTED", "ترقية")}</small><b>${esc(rankT(promo))}</b></div>` : ""}
+      ${promo ? `<div class="pm"><small>${T("PROMOTED", "تمت الترقية")}</small><b>${esc(rankT(promo))}</b></div>` : ""}
       <div class="sp" aria-hidden="true"><span>${T("CASE CLOSED", "أُغلقت القضية")}</span></div><small class="sk2">${T("Click anywhere to continue", "انقر في أي مكان للمتابعة")}</small></div>`;
     el.className = ""; void el.offsetWidth; el.className = "on";
     document.addEventListener("keydown", escStamp, true);
@@ -167,7 +167,7 @@
     return `<div class="rc" role="dialog" aria-modal="true" aria-labelledby="dd-rt">
       <div class="hd"><div><span class="ey">🗄️ ${T("DETECTIVE RECORD", "سجل المحقق")}</span><h2 id="dd-rt">${esc(rankT(rank()))}</h2></div><button type="button" class="x" data-close aria-label="${T("Close", "إغلاق")}">✕</button></div>
       <div class="kp"><div><b>${s.done}<small>/10</small></b><span>${T("Cases closed", "قضايا مغلقة")}</span></div><div><b>${bd}<small>/${bdn}</small></b><span>${T("Badges", "الشارات")}</span></div><div><b>${R.k.length}<small>/${CMK.length}</small></b><span>${T("Commendations", "الأوسمة")}</span></div><div><b>${s.avg != null ? s.avg + "%" : "–"}</b><span>${T("Average score", "متوسط الدرجة")}</span></div></div>
-      <h3>📁 ${T("Case files", "ملفات القضايا")}</h3><div class="fs">${files}</div>
+      <h3>📁 ${T("Cases", "القضايا")}</h3><div class="fs">${files}</div>
       <div class="two"><section><h3>📊 ${T("Skills exercised", "المهارات التي مارستها")}</h3>${sk}</section><section><h3>🎖️ ${T("Hidden commendations", "الأوسمة الخفية")}</h3><p class="mu sm">${T("Optional. They reward observation and never block progress.", "اختيارية، تكافئ الملاحظة ولا تعيق التقدم أبدًا.")}</p><div class="cms">${cms}</div></section></div>
       <h3 id="dd-crh">📇 ${T("Detective Credential", "بطاقة اعتماد المحقق")}</h3>${cred}</div>`;
   }
@@ -224,7 +224,7 @@
     x.fillStyle = GO; x.font = disp(A ? 26 : 34); x.fillText(`★ ${s.done} / 10 ★`, cx, 560);
     // main column
     const L = A ? W - 360 : 360; x.textAlign = "start";
-    x.fillStyle = PU; x.font = A ? body(22, 800) : `400 22px 'Special Elite', monospace`; x.fillText(T("DETECTIVE CREDENTIAL · CASE FILES CLOSED", "بطاقة اعتماد المحقق · ملفات القضايا مغلقة"), L, 92);
+    x.fillStyle = PU; x.font = A ? body(22, 800) : `400 22px 'Special Elite', monospace`; x.fillText(T("DETECTIVE CREDENTIAL · ALL CASES CLOSED", "بطاقة اعتماد المحقق · جميع القضايا مغلقة"), L, 92);
     x.fillStyle = INK; x.font = body(A ? 40 : 38, 800); x.fillText(R.nm.trim() || T("Data Detective", "محقق البيانات"), L, 156);
     x.fillStyle = INK; x.font = disp(A ? 54 : 78); x.fillText(rankT(rank()), L, A ? 236 : 240);
     // stat tiles
@@ -245,7 +245,7 @@
     // footer + stamp
     const dt = new Date(Math.max(...Object.values(R.c).map(r => r.d || 0), 0) || Date.now());
     x.fillStyle = INK; x.globalAlpha = .7; x.font = body(17, 500);
-    x.fillText(T("Issued", "صدرت") + " " + dt.toLocaleDateString(A ? "ar-u-ca-gregory-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric" }) + "  ·  DATA DETECTIVE", L, 628); x.globalAlpha = 1;
+    x.fillText(T("Issued", "تاريخ الإصدار:") + " " + dt.toLocaleDateString(A ? "ar-u-ca-gregory-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric" }) + "  ·  DATA DETECTIVE", L, 628); x.globalAlpha = 1;
     // approval seal of the creator: rosette medallion + double-bordered plate, deep purple ink
     x.save(); x.translate(A ? 180 : W - 180, 608); x.rotate(-0.04); x.globalAlpha = .95;
     const DP = "#4B2C9B", rr = (l, t, w, h, r) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); };
