@@ -1,0 +1,70 @@
+/* DATA DETECTIVE — homepage. Original palette and case-board background only. */
+html.dd-home { overflow: hidden; }
+html.dd-home .app { visibility: hidden; }
+
+#dd-home {
+  position: fixed; inset: 0; z-index: 25; overflow-y: auto; overflow-x: hidden;
+  display: flex; padding: clamp(12px, 3vw, 32px);
+  background: #FFF9EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1' fill='%2325213B' fill-opacity='.07'/%3E%3C/svg%3E");
+  color: #25213B; font-family: Inter, sans-serif;
+}
+#dd-home[hidden] { display: none; }
+html[lang=ar] #dd-home { font-family: Cairo, sans-serif; }
+#dd-home * { box-sizing: border-box; }
+
+#dd-home .hw {
+  width: min(940px, 100%); margin: auto; padding: 0; background: #fff;
+  border: 2px solid #25213B; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 8px 0 #25213B, 0 40px 60px -34px rgba(37, 33, 59, .55);
+}
+#dd-home .hh {
+  background: #25213B; color: #FFF9EF; text-align: center;
+  padding: 24px 16px 20px; border-bottom: 6px solid #F2B84B;
+}
+#dd-home .hh svg { width: 66px; height: 66px; display: block; margin: 0 auto 6px; }
+#dd-home h1 {
+  margin: 0; font: 400 clamp(40px, 8vw, 68px)/.95 "Bebas Neue", Inter, sans-serif;
+  letter-spacing: 2px; direction: ltr;
+}
+#dd-home h1 span { color: #F2B84B; }
+#dd-home .sub { margin: 8px 0 0; font-size: 14px; color: rgba(255, 249, 239, .82); }
+
+#dd-home nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; padding: 26px 24px 8px; }
+#dd-home .tile {
+  flex: 0 1 calc((100% - 36px) / 3); min-width: 0; min-height: 138px; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 18px 10px; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px; line-height: 1.3;
+  background: #FFF9EF; color: #25213B; text-align: center;
+  border: 2px solid #25213B; border-radius: 18px; box-shadow: 0 5px 0 #25213B;
+  transition: transform .18s, box-shadow .18s;
+}
+#dd-home .tile:hover { transform: translateY(-4px); box-shadow: 0 9px 0 #25213B; }
+#dd-home .tile:active { transform: translateY(3px); box-shadow: 0 2px 0 #25213B; }
+#dd-home .tile:focus-visible, #dd-home .lng button:focus-visible { outline: 3px solid #5964E0; outline-offset: 3px; }
+#dd-home .tile i {
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid #25213B; background: var(--c);
+}
+#dd-home .tile i svg { width: 30px; height: 30px; fill: none; stroke: #25213B; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#dd-home .tile.go { background: #6C3FC5; color: #fff; }
+
+#dd-home .pg { margin: 16px 24px 0; padding: 12px 16px; border: 2px dashed rgba(37, 33, 59, .3); border-radius: 14px; }
+#dd-home .pg div { display: flex; justify-content: space-between; gap: 12px; font-weight: 800; font-size: 14px; }
+#dd-home .pg u { display: block; height: 10px; margin-top: 8px; border-radius: 99px; background: rgba(37, 33, 59, .1); overflow: hidden; text-decoration: none; }
+#dd-home .pg u b { display: block; height: 100%; background: #16A085; border-radius: 99px; }
+
+#dd-home .lng { display: flex; justify-content: center; gap: 10px; padding: 16px 16px 22px; }
+#dd-home .lng button {
+  margin: 0; min-width: 104px; min-height: 42px; padding: 6px 16px; cursor: pointer;
+  font: 700 14px Cairo, Inter, sans-serif; background: #fff; color: #25213B;
+  border: 2px solid #25213B; border-radius: 99px; box-shadow: 0 3px 0 #25213B;
+}
+#dd-home .lng button[aria-pressed="true"] { background: #F2B84B; }
+
+@media (max-width: 640px) {
+  #dd-home nav { gap: 14px; padding: 20px 14px 6px; }
+  #dd-home .tile { flex-basis: calc((100% - 14px) / 2); min-height: 122px; font-size: 14px; }
+  #dd-home .tile.go { flex-basis: 100%; }
+  #dd-home .pg { margin: 14px 14px 0; }
+}
+@media (prefers-reduced-motion: reduce) { #dd-home .tile { transition: none; } }

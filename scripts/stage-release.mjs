@@ -16,7 +16,7 @@ if (inside(out, launch) || inside(out, root)) { console.log("Refused: the releas
 if (existsSync(out)) { console.log("Refused: " + out + " already exists (nothing is overwritten)."); process.exit(2); }
 
 // files of the player experience, relative to the game folder
-const FILES = ["index.html", "leaderboard.html", "css/player-ui.css",
+const FILES = ["index.html", "leaderboard.html", "css/player-ui.css", "css/home.css", "js/home.js",
   "js/player/isolate.js", "js/player/config.js", "js/player/rules.js", "js/player/core.js", "js/player/hooks.js", "js/player/views.js",
   "vendor/supabase/supabase.js", "vendor/supabase/LICENSE"];
 // files that must be unchanged from the published game (the game itself)
