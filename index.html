@@ -758,11 +758,53 @@ html[dir=rtl] .h1card{border-left-width:2px;border-right:6px solid #16A085}
 .h1card .hd{display:flex;align-items:center;gap:8px}.h1card p{margin:4px 0 0}.h1card .pr{color:var(--m);font-size:13px}
 .h1card .ft{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .h1ti{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#FFF9EF;border:1.5px solid #25213B;font-size:15px;flex:none}
-.h1dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0}
-.h1dc{padding:14px;border:2px solid #25213B;border-radius:12px;background:#fff;box-shadow:0 3px 0 #25213B}
-.h1dc.ok{border-color:#16A085;box-shadow:0 3px 0 #16A085}.h1dc.lk{border-color:#E85D75;box-shadow:0 3px 0 #E85D75}
-.h1dc .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.h1dc .fb6{margin:10px 0 0}
-.h1lb{margin:12px 0 6px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--m)}
+.h1x-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.h1x-top h3{margin:0;color:var(--a);letter-spacing:.9px}.h1x-cnt{font-weight:800;font-size:13px}
+.h1x-bd{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start;margin-top:6px}
+.h1x-ls{display:flex;flex-direction:column;gap:6px}
+.h1x-ls button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:8px 10px;background:#fff;border:1.5px solid var(--b);border-radius:10px;box-shadow:none;font:inherit;color:var(--t)}
+.h1x-tx b{display:block;font-size:13px;line-height:1.3}.h1x-tx small{display:block;color:var(--m);font-size:12px}
+.h1x-ls button[aria-current=true]{border:2px solid #25213B;box-shadow:0 3px 0 #25213B;background:#FFF9EF}
+.h1x-no{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #25213B;font-weight:800;font-size:12px;background:#fff}
+.h1x .h1x-ok .h1x-no{background:#16A085;border-color:#16A085;color:#fff}.h1x .h1x-lk .h1x-no{background:#E85D75;border-color:#E85D75;color:#fff}.h1x .h1x-miss .h1x-no{border:2px solid #E85D75;color:#B73E55}
+.h1x-strip{display:none}
+.h1x-ac{border:2px solid #25213B;border-radius:14px;background:#fff;box-shadow:0 3px 0 #25213B;padding:18px}
+.h1x-hd{display:flex;align-items:center;gap:10px}.h1x-hd b{display:block;font-size:17px;line-height:1.3}.h1x-hd small{color:var(--m);font-size:13px;font-weight:600}
+.h1x-ev{margin:14px 0 4px;background:#FFF9EF;border:1.5px dashed #25213B;border-radius:12px;padding:12px 14px}
+.h1x-lb{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--m)}
+.h1x-rec{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.h1x-rec+.h1x-rec{margin-top:6px}.h1x-rec span{color:var(--m);font-size:13px}
+.h1x-val{direction:ltr;unicode-bidi:isolate;white-space:pre;font:800 22px/1.3 ui-monospace,Consolas,monospace;background:#fff;border:2px solid #25213B;border-radius:8px;padding:2px 12px}
+.h1x-rule{margin:8px 0 0;font-size:13px;color:var(--m)}
+.h1x-st{margin:18px 0 8px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.h1x-st i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#25213B;color:#fff;font-size:12px}
+.h1x-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid #25213B;border-radius:12px;overflow:hidden}
+.h1x .h1x-seg button{position:relative;min-height:46px;border:0;border-inline-start:2px solid #25213B;border-radius:0;box-shadow:none;background:#fff;font:700 14px/1.3 inherit;color:var(--t);padding:8px 4px;transform:none}
+.h1x .h1x-seg button:first-child{border-inline-start:0}
+.h1x-rs{display:flex;flex-direction:column;gap:6px}
+.h1x-rs button{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;width:100%;text-align:start;padding:9px 12px;background:#fff;border:1.5px solid var(--b);border-radius:10px;box-shadow:none;font:500 14px/1.45 inherit;color:var(--t)}
+.h1x-rs button::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #25213B;background:#fff}
+.h1x .h1x-seg button:hover,.h1x .h1x-rs button:hover{background:var(--a2)}
+.h1x .h1x-seg button.h1x-on{background:#F2B84B}.h1x .h1x-rs button.h1x-on{background:#FDF0D5;border:2px solid #25213B}
+.h1x .h1x-rs button.h1x-on::before{background:#25213B;box-shadow:inset 0 0 0 3px #fff}
+.h1x .h1x-seg button.h1x-pick{background:#16A085;color:#fff}.h1x .h1x-seg button.h1x-pick::after{content:" ✓"}
+.h1x .h1x-rs button.h1x-pick{background:var(--g2);border:2px solid #16A085}
+.h1x .h1x-rs button.h1x-pick::before{content:"✓";display:grid;place-items:center;border:0;background:#16A085;color:#fff;font-size:11px;box-shadow:none}
+.h1x .h1x-seg button.h1x-also{background:var(--g2)}.h1x .h1x-rs button.h1x-also{border:2px dashed #16A085}
+.h1x .h1x-seg button.h1x-bad{background:#FBE3E8}.h1x .h1x-seg button.h1x-bad::after{content:" ✕"}
+.h1x .h1x-rs button.h1x-bad{background:#FBE3E8;border:2px solid #E85D75}
+.h1x .h1x-rs button.h1x-bad::before{content:"✕";display:grid;place-items:center;border:0;background:#E85D75;color:#fff;font-size:11px;box-shadow:none}
+.h1x .h1x-ac button[aria-disabled=true]{cursor:default}
+.h1x button:focus-visible{outline:3px solid #6C3FC5;outline-offset:2px}.h1x .h1x-seg button:focus-visible{outline-offset:-5px}
+.h1x .h1x-ac .fb6{position:static;margin:16px 0 0;padding:10px 14px;border-width:0;border-inline-start-width:5px;border-style:solid;border-radius:8px;box-shadow:none}
+.h1x .h1x-ac .h1x-g{background:var(--g2);border-color:#16A085}.h1x .h1x-ac .h1x-b{background:#FCEBEF;border-color:#E85D75}
+.h1x .h1x-ac .fb6 .r6{border:0;background:none;padding:0;margin:0;font-size:14px}.h1x .h1x-ac .fb6 p{margin:4px 0 0}.h1x .dd-lt{display:none}
+.h1x .h1x-g .r6{color:color-mix(in srgb,#16A085 80%,#25213B)}.h1x .h1x-b .r6{color:color-mix(in srgb,#E85D75 82%,#25213B)}
+.h1x-nv{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1.5px solid var(--b)}.h1x-nv button{min-height:44px}.h1x-nv button:only-child{margin-inline-end:auto}
+.h1x-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){.h1x-bd{grid-template-columns:minmax(0,1fr)}.h1x-ls{display:none}
+.h1x-strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:4px 0 8px}
+.h1x-strip button{position:relative;display:grid;place-items:center;min-height:36px;padding:0;background:none;border:0;box-shadow:none;color:var(--t)}
+.h1x-strip .h1x-no{width:28px;height:28px}.h1x-strip [aria-current=true] .h1x-no{box-shadow:0 0 0 3px #F2B84B;border-width:2px}}
+@media (max-width:420px){.h1x-ac{padding:14px 12px}.h1x .h1x-seg button{font-size:13px}.h1x-val{font-size:20px}}
 
 /* compact case header so the question is visible without scrolling */
 .mh{padding:12px 18px!important}
@@ -1442,12 +1484,35 @@ let L=C.log.map((l,i)=>[l,i]).filter(([l])=>l.v);
 $("#h1bd").innerHTML=`<div class="h1lg"><span><ic-check-circle></ic-check-circle>⁣ Confirmed by the data</span><span><ic-link></ic-link>⁣ Link clues that belong together</span></div>${L.length?`<div class="h1cards">${L.map(([l,i],j)=>`<div class="h1card${j==L.length-1&&C.h1.fb.includes("h1win")?" nw":""}"><div class="hd"><span class="h1ti">${H1I[l.type]}</span><b>${TY[l.type]}</b></div><p>${CN[l.col][0]} ${CN[l.col][1]}</p><p class="pr"><ic-receipt></ic-receipt>⁣ ${l.e.split(" = ")[0]} = <span class="dv" dir="ltr">${l.e.split(" = ")[1]}</span></p><div class="ft"><span class="c1ok">✓ CONFIRMED</span><label class="sm"><input type="checkbox" ${C.chain.includes(i)?"checked":""} onchange="chn(${i})"> <ic-link></ic-link>⁣ link</label></div></div>`).join("")}</div>`:`<div class="empty">No clues yet. Your discoveries will appear here automatically.</div>`}<div class="chain l1ch">${C.chain.length?C.chain.map(i=>`<span class="l1nd">${H1I[C.log[i].type]} ${CN[C.log[i].col][1]}</span>`).join('<span class="l1lk"></span>'):'<span class="mu"><ic-link></ic-link>⁣ Link 3 or more clues to build a chain of evidence.</span>'}</div>`;
 let g=$("#h1go");g&&(g.innerHTML=n==N?"<ic-scale></ic-scale>⁣ Make the calls →":`<ic-scale></ic-scale>⁣ Go to decisions (${n}/${N})`,g.classList.toggle("big",n==N),g.classList.toggle("pri",n==N),g.classList.toggle("c1go",n==N&&!C.c1g)&&(C.c1g=1));gup("h1")}
 /* decision stage: same rules (OK table), small contextual choices, instant feedback per finding */
-function h1dec(){C.dd=C.fnd.map((k,i)=>{let o=OK[k.type],A=["Delete","Impute","Keep","Investigate","Transform","Flag"],R=[0,1,2,3,4,5],a=[...o.a],r=[...o.r];for(let j=0;a.length<3;j++){let x=A[(i*2+j)%6];if(!a.includes(x))a.push(x)}for(let j=0;r.length<3;j++){let x=R[(i*3+j)%6];if(!r.includes(x))r.push(x)}return{a:A.filter(x=>a.includes(x)),r:R.filter(x=>r.includes(x)),sa:null,sr:null,t:0,ok:0,lk:0}});C.firstOk=0;h1dr()}
+function h1dec(){C.dd=C.fnd.map((k,i)=>{let o=OK[k.type],A=["Delete","Impute","Keep","Investigate","Transform","Flag"],R=[0,1,2,3,4,5],a=[...o.a],r=[...o.r];for(let j=0;a.length<3;j++){let x=A[(i*2+j)%6];if(!a.includes(x))a.push(x)}for(let j=0;r.length<3;j++){let x=R[(i*3+j)%6];if(!r.includes(x))r.push(x)}return{a:A.filter(x=>a.includes(x)),r:R.filter(x=>r.includes(x)),sa:null,sr:null,t:0,ok:0,lk:0}});C.firstOk=0;C.h1a=0;C.h1f=null;h1dr()}
 function h1ds(i,k,v){let d=C.dd[i];if(d.ok||d.lk)return;d[k]=v;if(d.sa!=null&&d.sr!=null){let k2=C.fnd[i],o=OK[k2.type],ok=o.a.includes(d.sa)&&o.r.includes(d.sr);if(ok){d.ok=1;if(!d.t)C.firstOk++}else{d.t++;err(o.a.includes(d.sa)?"ASSUMPTIONS":"BUSINESS LOGIC",k2.col+": "+d.sa);if(d.sa=="Impute"||d.sa=="Delete"&&k2.type!="duplicate")C.flags.add("Cleaning without understanding why");if(d.t>=3)d.lk=1}}h1dr()}
-function h1dr(){C.c1v=3;let D=C.dd,all=D.every(d=>d.ok||d.lk),n=D.filter(d=>d.ok).length;
-main(`${stg(0,2)}<div class="card"><h3><ic-scale></ic-scale>⁣ YOUR CALLS</h3><p class="mu">For each clue: what should happen to the data, and why? Each answer is checked right away.</p><div class="h1bar"><i style="width:${D.filter(d=>d.ok||d.lk).length/D.length*100}%"></i></div>
-<div class="h1dg">${C.fnd.map((k,i)=>{let d=D[i],o=OK[k.type];return`<div class="h1dc${d.ok?" ok":d.lk?" lk":""}"><div class="hd"><span class="h1ti">${H1I[k.type]}</span><b>${TY[k.type]}</b><span class="mu">· ${CN[k.col][1]}</span></div><p class="h1lb">What do you do?</p><div class="h1ch sm">${d.a.map(a=>`<button type="button" class="${d.sa==a?"on":""}${(d.ok||d.lk)&&o.a.includes(a)?" rt":""}" onclick="h1ds(${i},'sa','${a}')">${a}</button>`).join("")}</div><p class="h1lb">Why?</p><div class="h1ch col">${d.r.map(r=>`<button type="button" class="${d.sr==r?"on":""}${(d.ok||d.lk)&&o.r.includes(r)?" rt":""}" onclick="h1ds(${i},'sr',${r})">${RS[r]}</button>`).join("")}</div>${d.ok?`<div class="fb6 y6"><b class="r6"><ic-check-circle></ic-check-circle>⁣ CORRECT</b><p>${OKW[k.type]}</p></div>`:d.lk?`<div class="fb6 n6"><b class="r6"><ic-lock></ic-lock>⁣ ANSWER SHOWN</b><p>${OKW[k.type]}</p></div>`:d.t&&d.sa!=null&&d.sr!=null?`<div class="fb6 n6"><b class="r6"><ic-x-circle></ic-x-circle>⁣ NOT YET · ${3-d.t} ${3-d.t==1?"try":"tries"} left</b><p>${OK[k.type].h}</p></div>`:""}</div>`}).join("")}</div>
-${all?`<div class="c1sc" style="margin:14px 0 8px"><span class="ey"><ic-finish></ic-finish>⁣ STAGE COMPLETE</span><b>Make the calls</b><span>Next: Case closed</span></div><div class="fb6 ${n==D.length?"y6":"w6"}"><b class="r6"><ic-folder></ic-folder>⁣ ${n}/${D.length} CALLS CORRECT</b><p>Your case file is complete.</p><button class="pri big c1go" onclick="C.da=3;report()"><ic-play></ic-play>⁣ CLOSE THE CASE</button></div>`:""}</div>${hist()}`)}
+/* one active clue at a time: the list (or number strip) picks it, scoring stays in h1ds */
+const H1T=(en,ar)=>LG=="ar"?ar:en;
+function h1say(sel){let L=$("#h1live");if(!L){L=document.createElement("div");L.id="h1live";L.className="h1x-sr";L.setAttribute("role","status");document.body.appendChild(L);const off=()=>{if(!$("#m .h1x")||document.documentElement.classList.contains("dd-home"))L.textContent=""};new MutationObserver(off).observe($("#m"),{childList:true});new MutationObserver(off).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}L.textContent="";if(sel)setTimeout(()=>{if(!document.documentElement.classList.contains("dd-home"))L.textContent=[...document.querySelectorAll(sel)].map(e=>e.textContent.replace(/⁣/g,"").trim()).join(". ")},120)}
+function h1pk(i,k,v){let d=C.dd[i];if(d.ok||d.lk)return;C.h1a=i;C.h1f=i;h1ds(i,k,v)}
+function h1nav(i){C.h1a=i;h1dr();requestAnimationFrame(()=>{let c=$("#m .h1x-ac"),h=$("header");if(!c)return;let y=c.getBoundingClientRect().top-(h&&/sticky|fixed/.test(getComputedStyle(h).position)?h.getBoundingClientRect().bottom:0)-8;if(y<0)scrollBy({top:y,behavior:"smooth"})});h1say("#m .h1x-hd small,#m .h1x-hd b,#m .h1x-lb")}
+function h1dr(){C.c1v=3;let D=C.dd,N=D.length,all=D.every(d=>d.ok||d.lk),n=D.filter(d=>d.ok).length,done=D.filter(d=>d.ok||d.lk).length,i=C.h1a<N?C.h1a:0,fresh=C.h1f===i;C.h1f=null;
+let k=C.fnd[i],d=D[i],o=OK[k.type],res=d.ok||d.lk,a0=document.activeElement,had=a0&&a0.closest&&a0.closest("#m .h1x")?a0.dataset.f:null;
+let log=C.log.find(l=>l.col==k.col&&l.type==k.type&&l.v),row=+log.e.match(/\d+/)[0],v=C.rows[row-1][k.col],rows=k.type=="duplicate"?C.rows.map((r,j)=>[j+1,r[k.col]]).filter(r=>r[1]==v):[[row,v]];
+let item=(x,j,full)=>{let q=C.fnd[j],s=x.ok?["ok","✓",H1T("solved","محلول")]:x.lk?["lk","✕",H1T("answer shown","ظهرت الإجابة")]:x.t?["miss",j+1,H1T("not solved yet","لم يُحل بعد")]:["new",j+1,H1T("not answered","بلا إجابة")];
+return`<button type="button" class="h1x-${s[0]}" data-f="${full?"l":"s"}${j}" aria-current="${j==i}" onclick="h1nav(${j})"><span class="h1x-no" aria-hidden="true">${s[1]}</span><span class="${full?"h1x-tx":"h1x-sr"}"><b>${TY[q.type]}</b><small>${CN[q.col][1]}</small></span><span class="h1x-sr">${s[2]}</span></button>`};
+let opt=(key,val,sel,ok,label)=>{let c=d.ok?(sel===val?"pick":ok.includes(val)?"also":""):d.lk?(ok.includes(val)?"also":sel===val?"bad":""):sel===val?"on":"",
+say=c=="pick"?H1T("your answer, correct","إجابتك، صحيحة"):c=="also"?H1T("accepted answer","إجابة مقبولة"):c=="bad"?H1T("your answer, not accepted","إجابتك، غير مقبولة"):"";
+return`<button type="button" class="${c?"h1x-"+c:""}" data-f="${key}${val}" aria-pressed="${sel===val}"${res?' aria-disabled="true"':""} onclick="h1pk(${i},'${key=="a"?"sa":"sr"}',${key=="a"?`'${val}'`:val})"><span>${label}</span>${say?`<span class="h1x-sr">${say}</span>`:""}</button>`};
+let fb=(good,icon,head,text)=>`<div class="fb6 ${good?"h1x-g":"h1x-b"}${fresh?good?" y6":" n6":""}"><b class="r6"><ic-${icon}></ic-${icon}>⁣ ${head}</b><p>${text}</p></div>`;
+let nx=[...D.keys()].map(s=>(i+1+s)%N).find(j=>j!=i&&!D[j].ok&&!D[j].lk);
+main(`${stg(0,2)}<div class="card h1x"><div class="h1x-top"><h3><ic-scale></ic-scale>⁣ YOUR CALLS</h3><span class="h1x-cnt">${H1T(`${done} of ${N} decided`,`حُسم ${done} من ${N}`)}</span></div><p class="mu">For each clue: what should happen to the data, and why? Each answer is checked right away.</p><div class="h1bar"><i style="width:${done/N*100}%"></i></div>
+<div class="h1x-strip">${D.map((x,j)=>item(x,j,0)).join("")}</div>
+<div class="h1x-bd"><div class="h1x-ls">${D.map((x,j)=>item(x,j,1)).join("")}</div>
+<div class="h1x-ac"><div class="h1x-hd" tabindex="-1" data-f="hd"><span class="h1ti">${H1I[k.type]}</span><div><small>${H1T(`Clue ${i+1} of ${N}`,`الدليل ${i+1} من ${N}`)}</small><b>${TY[k.type]}</b></div></div>
+<div class="h1x-ev"><p class="h1x-lb">${H1T("Evidence","الدليل من البيانات")} · ${CN[k.col][1]}</p>${rows.map(r=>`<div class="h1x-rec"><span>${H1T("Row","الصف")} ${r[0]}</span><bdi class="h1x-val dv">${r[1]===""?H1T("(blank)","(فارغ)"):r[1]}</bdi></div>`).join("")}<p class="h1x-rule">${H1T("Expected","المتوقع")}: ${CN[k.col][3]}</p></div>
+<p class="h1x-st" id="h1qa"><i aria-hidden="true">1</i><span>What do you do?</span></p><div class="h1x-seg" role="group" aria-labelledby="h1qa">${d.a.map(a=>opt("a",a,d.sa,o.a,a)).join("")}</div>
+<p class="h1x-st" id="h1qr"><i aria-hidden="true">2</i><span>Why?</span></p><div class="h1x-rs" role="group" aria-labelledby="h1qr">${d.r.map(r=>opt("r",r,d.sr,o.r,RS[r])).join("")}</div>
+${d.ok?fb(1,"check-circle","CORRECT",OKW[k.type]):d.lk?fb(0,"lock","ANSWER SHOWN",OKW[k.type]):d.t&&d.sa!=null&&d.sr!=null?fb(0,"x-circle",`NOT YET · ${3-d.t} ${3-d.t==1?"try":"tries"} left`,o.h):""}
+<div class="h1x-nv"><button type="button" data-f="prev"${i?"":" disabled"} onclick="h1nav(${i-1})">${H1T("Previous","السابق")}</button>${nx!=null?`<button type="button" data-f="next" class="${res?"pri":""}" onclick="h1nav(${nx})">${H1T("Next clue →","الدليل التالي ←")}</button>`:""}</div></div></div>
+${all?`<div class="c1sc" style="margin:14px 0 8px"><span class="ey"><ic-finish></ic-finish>⁣ STAGE COMPLETE</span><b>Make the calls</b><span>Next: Case closed</span></div><div class="fb6 ${n==N?"y6":"w6"}"><b class="r6"><ic-folder></ic-folder>⁣ ${n}/${N} CALLS CORRECT</b><p>Your case file is complete.</p><button class="pri big c1go" data-f="close" onclick="C.da=3;report()"><ic-play></ic-play>⁣ CLOSE THE CASE</button></div>`:""}</div>${hist()}`);
+if(had){let e=$(`#m .h1x [data-f="${had}"]`);if(!e||e.disabled||!e.getClientRects().length)e=$("#m .h1x-hd");e.focus({preventScroll:true})}
+if(fresh)h1say("#m .h1x-ac .fb6 .r6,#m .h1x-ac .fb6 p")}
 
 function fv(){let c=V.fc;V.fv="";$("#fv").innerHTML=c?`<option value="">All</option>`+[...new Set(C.rows.map(r=>r[c]))].sort().map(v=>`<option value="${v}">${v===""?"(blank)":v}</option>`).join(""):""; tb()}
 const isN=c=>C.rows.every(r=>r[c]===""||num(r[c]));
@@ -3742,7 +3807,7 @@ verified a record whose variance is normal (|التحقق من سجل تباين
 let LG=location.hash=="#ar"?"ar":location.hash=="#en"?"en":(()=>{try{return localStorage.getItem("dd_lang")=="ar"?"ar":"en"}catch(e){return"en"}})();const OR=new WeakMap,tr2=t=>{for(const[r,a]of ARR)t=t.replace(r,a);return t};
 function tx(n){let v=n.nodeValue;if(!/[A-Za-z]/.test(v)&&!OR.has(n))return;let p=n.parentNode;if(p&&p.closest&&(p.closest("script,style,#lgb,.dv")||(p.closest("#tbl")&&!p.classList.contains("nl"))))return;let o=OR.has(n)?OR.get(n):v;if(LG=="ar"){let t=tr2(o);if(t!==o){OR.set(n,o);n.nodeValue=t}}else if(OR.has(n))n.nodeValue=o}
 function tw(r){if(r.nodeType==3)return tx(r);if(r.nodeType!=1)return;r.querySelectorAll("option,[placeholder]").forEach(e=>{if(e.tagName=="OPTION"&&!e.hasAttribute("value"))e.setAttribute("value",e.textContent);if(e.placeholder){if(e.dataset.op==null)e.dataset.op=e.placeholder;e.placeholder=LG=="ar"?tr2(e.dataset.op):e.dataset.op}});let w=document.createTreeWalker(r,4),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(tx)}
-function lang(l){LG=l;if(C&&C.n==9&&C.st!=null&&document.querySelector("#gdw")&&document.querySelector(".ds"))setTimeout(lv8,0);if(C&&C.n==5&&C.rows&&document.querySelector("#gdw")&&document.querySelector(".ds svg"))pat();document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";try{localStorage.setItem("dd_lang",l)}catch(e){}$("#ov").setAttribute("aria-label",l=="ar"?"التفاصيل":"Details");if(document.querySelector("#m [data-tut]"))tut(TS.s,1);if(document.querySelector("#m [data-fin]"))fin9(1);if(C&&C.n==7&&C.g6!=null&&document.querySelector("#m .q6"))ag();tw(document.body);document.querySelectorAll("#lgb button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l?"true":"false"))}
+function lang(l){LG=l;if(C&&C.n==9&&C.st!=null&&document.querySelector("#gdw")&&document.querySelector(".ds"))setTimeout(lv8,0);if(C&&C.n==5&&C.rows&&document.querySelector("#gdw")&&document.querySelector(".ds svg"))pat();document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";try{localStorage.setItem("dd_lang",l)}catch(e){}$("#ov").setAttribute("aria-label",l=="ar"?"التفاصيل":"Details");if(document.querySelector("#m [data-tut]"))tut(TS.s,1);if(document.querySelector("#m [data-fin]"))fin9(1);if(C&&C.n==7&&C.g6!=null&&document.querySelector("#m .q6"))ag();if(document.querySelector("#m .h1x"))h1dr();tw(document.body);document.querySelectorAll("#lgb button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l?"true":"false"))}
 $("#lgb").onclick=e=>{let b=e.target.closest("button");if(b&&b.dataset.l!=LG)location.hash="#"+b.dataset.l};onhashchange=()=>lang(location.hash=="#ar"?"ar":"en");
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(tw))).observe(document.body,{childList:true,subtree:true});
 const FBK="dd_fb_v1",FC={em:"shathaafaisal4@gmail.com"};/* Restart is always available (approved 2026-12-15): there is no one-playthrough lock. FB = the player submitted feedback on this device; it only controls the thank-you wording. */
