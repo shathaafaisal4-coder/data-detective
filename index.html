@@ -874,16 +874,16 @@ html[dir=rtl] .c1sc .mu{display:inline-block;transform:scaleX(-1)}
 (function(){var el=document.getElementById("dd-boot"),d=document.documentElement,seen=false,ar=false;
 try{ar=(location.hash||"#"+localStorage.getItem("dd_lang"))=="#ar";seen=sessionStorage.getItem("dd_boot")=="1";sessionStorage.setItem("dd_boot","1");sessionStorage.setItem("dd_intro","1")}catch(e){}
 var M=ar?["جارٍ تهيئة محقق البيانات…","جارٍ تحميل ملفات التحقيق…","جارٍ تجهيز القضايا…","اللعبة جاهزة."]:["Initializing Data Detective...","Loading Investigation Files...","Preparing Cases...","Game Ready."];
-var q=function(s){return el.querySelector(s)},ended=false,failed=false,at=0,b=q("button");
+var FIRST_MS=10000,t0=performance.now(),q=function(s){return el.querySelector(s)},ended=false,failed=false,at=0,b=q("button");
 function step(n){if(n<at)return;at=n;var pc=[10,40,70,100][n];q("[data-m]").textContent=M[n];q(".bar i").style.width=pc+"%";q(".bar").setAttribute("aria-valuenow",pc);q(".pc").textContent=pc+"%"}
 function close(){if(ended)return;ended=true;clearTimeout(guard);el.className="out";setTimeout(function(){el.remove();d.classList.remove("dd-intro-on")},seen?0:380)}
 if(seen)el.style.display="none";d.classList.add("dd-intro-on");
 q("[data-s]").textContent=ar?"اقرأ الأدلة، واكشف الحقيقة في البيانات.":"Read the evidence. Find the truth in the data.";
 q(".by").textContent=ar?"من ابتكار شذى الحجيلي":"Created by Shatha Alhujaili";
-b.textContent=ar?"تخطي":"Skip";b.hidden=false;b.onclick=function(){el.style.display="none"};
+b.textContent=ar?"تخطي":"Skip";b.hidden=false;b.onclick=close;
 addEventListener("error",function(e){if(ended||!(e.target&&e.target.tagName=="SCRIPT"||e.message))return;failed=true;q("[data-s]").textContent=ar?"تعذّر تحميل جزء من اللعبة. ستستمر بما تم تحميله.":"Part of the game could not load. Continuing with what is available."},true);
-var guard=setTimeout(close,10000);step(0);
-window.DDBoot={step:step,done:function(){var go=function(){step(3);setTimeout(close,failed?2500:seen?0:250)};
+var guard=setTimeout(close,FIRST_MS);step(0);
+window.DDBoot={step:step,done:function(){var go=function(){step(3);setTimeout(close,Math.max(failed?2500:0,seen?0:FIRST_MS-(performance.now()-t0)))};
 var f=document.fonts&&document.fonts.ready;f?f.then(go,go):go()}};
 addEventListener("load",function(){if(!window.DDHome)window.DDBoot.done()})})();
 </script>
