@@ -47,13 +47,13 @@
     ["Reading context", "قراءة السياق"], ["Narrowing down groups", "تضييق المجموعات"], ["Prioritising under pressure", "ترتيب الأولويات تحت الضغط"],
     ["Root cause, not blame", "السبب الجذري لا اللوم"]];
   const CM = {
-    clean: ["🧾", "Clean Sheet", "سجل نظيف", "Closed a case without a single recorded error.", "أغلقت قضية دون أي خطأ مسجّل.", "Some cases can be closed without a single mistake.", "بعض القضايا يمكن إغلاقها دون أي خطأ."],
-    solo: ["🧭", "No Hints Needed", "بلا تلميحات", "Closed a level (Level 02 or later) without opening a hint.", "أغلقت مستوى (من المستوى 02 فما بعده) دون فتح أي تلميح.", "The hint button is always there. You may not need it.", "زر التلميح موجود دائمًا، وقد لا تحتاج إليه."],
-    sweep: ["🧹", "Clean Sweep", "اكتساح كامل", "Found all nine clues in Case 01 and decided every one of them correctly on the first try.", "وجدت الأدلة التسعة في القضية 01 وحسمت كل دليل منها بشكل صحيح من المحاولة الأولى.", "Case 01 rewards a perfect first pass.", "القضية 01 تكافئ الجولة الأولى المثالية."],
-    second: ["🔁", "Second Opinion", "رأي ثانٍ", "Replayed a solved case with new data and solved it again.", "أعدت قضية محلولة ببيانات جديدة وحللتها مرة أخرى.", "A good method works on new data too.", "الطريقة الجيدة تنجح مع البيانات الجديدة أيضًا."],
-    bilingual: ["🌐", "Bilingual Analyst", "محلل بلغتين", "Closed cases in both English and Arabic.", "أغلقت قضايا باللغتين العربية والإنجليزية.", "The evidence reads the same in two languages.", "الأدلة تُقرأ بالطريقة نفسها بلغتين."],
-    trace: ["🔎", "Paper Trail", "أثر الورق", "Opened the investigation trace to review your own steps.", "فتحت سجل التحقيق لتراجع خطواتك.", "Every move you make is written down somewhere.", "كل خطوة تقوم بها مدوّنة في مكان ما."],
-    manual: ["📖", "By the Book", "وفق الدليل", "Opened all six files of the field manual.", "فتحت الملفات الستة كلها في دليل الميدان.", "The field manual on the first screen holds six files.", "دليل الميدان في الشاشة الأولى يضم ستة ملفات."]
+    clean: ["<ic-receipt></ic-receipt>⁣", "Clean Sheet", "سجل نظيف", "Closed a case without a single recorded error.", "أغلقت قضية دون أي خطأ مسجّل.", "Some cases can be closed without a single mistake.", "بعض القضايا يمكن إغلاقها دون أي خطأ."],
+    solo: ["<ic-compass></ic-compass>⁣", "No Hints Needed", "بلا تلميحات", "Closed a level (Level 02 or later) without opening a hint.", "أغلقت مستوى (من المستوى 02 فما بعده) دون فتح أي تلميح.", "The hint button is always there. You may not need it.", "زر التلميح موجود دائمًا، وقد لا تحتاج إليه."],
+    sweep: ["<ic-broom></ic-broom>⁣", "Clean Sweep", "اكتساح كامل", "Found all nine clues in Case 01 and decided every one of them correctly on the first try.", "وجدت الأدلة التسعة في القضية 01 وحسمت كل دليل منها بشكل صحيح من المحاولة الأولى.", "Case 01 rewards a perfect first pass.", "القضية 01 تكافئ الجولة الأولى المثالية."],
+    second: ["<ic-repeat></ic-repeat>⁣", "Second Opinion", "رأي ثانٍ", "Replayed a solved case with new data and solved it again.", "أعدت قضية محلولة ببيانات جديدة وحللتها مرة أخرى.", "A good method works on new data too.", "الطريقة الجيدة تنجح مع البيانات الجديدة أيضًا."],
+    bilingual: ["<ic-globe></ic-globe>⁣", "Bilingual Analyst", "محلل بلغتين", "Closed cases in both English and Arabic.", "أغلقت قضايا باللغتين العربية والإنجليزية.", "The evidence reads the same in two languages.", "الأدلة تُقرأ بالطريقة نفسها بلغتين."],
+    trace: ["<ic-search></ic-search>⁣", "Paper Trail", "أثر الورق", "Opened the investigation trace to review your own steps.", "فتحت سجل التحقيق لتراجع خطواتك.", "Every move you make is written down somewhere.", "كل خطوة تقوم بها مدوّنة في مكان ما."],
+    manual: ["<ic-book></ic-book>⁣", "By the Book", "وفق الدليل", "Opened all six files of the field manual.", "فتحت الملفات الستة كلها في دليل الميدان.", "The field manual on the first screen holds six files.", "دليل الميدان في الشاشة الأولى يضم ستة ملفات."]
   };
   const CMK = Object.keys(CM);
   const caseName = i => t2(CASES[i].name.split(" · ")[1]);
@@ -72,7 +72,7 @@
     let el = document.getElementById("dd-cm");
     if (!el) { el = document.createElement("div"); el.id = "dd-cm"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); el.onclick = hideAward; }
     const c = CM[k];
-    el.innerHTML = `<span class="i" aria-hidden="true">${c[0]}</span><span><small>${T("🎖️ HIDDEN COMMENDATION", "🎖️ وسام خفي")}</small><b>${esc(T(c[1], c[2]))}</b><em>${esc(T(c[3], c[4]))}</em></span>`;
+    el.innerHTML = `<span class="i" aria-hidden="true">${c[0]}</span><span><small>${T("<ic-award></ic-award>⁣ HIDDEN COMMENDATION", "<ic-award></ic-award>⁣ وسام خفي")}</small><b>${esc(T(c[1], c[2]))}</b><em>${esc(T(c[3], c[4]))}</em></span>`;
     el.className = ""; void el.offsetWidth; el.className = "on"; fx("badge");
     clearTimeout(el._t); el._t = setTimeout(hideAward, 4600);
   }
@@ -108,11 +108,11 @@
     const win = document.querySelector("#m .win > div:nth-child(2)");
     if (win && !win.querySelector(".dd-rl")) {
       const d = document.createElement("div"); d.className = "dd-rl";
-      d.innerHTML = `${score != null ? `<span><b>${score}%</b> ${T("investigation score", "درجة التحقيق")}</span>` : ""}<span><b>${errs}</b> ${T(errs === 1 ? "error" : "errors", "أخطاء")}</span>${secs != null ? `<span><b>${mmss(secs)}</b> ${T("on the case", "على القضية")}</span>` : ""}${promo ? `<span class="pr">⬆ ${T("Promoted to", "تمت ترقيتك إلى")} <b>${esc(rankT(promo))}</b></span>` : ""}`;
+      d.innerHTML = `${score != null ? `<span><b>${score}%</b> ${T("investigation score", "درجة التحقيق")}</span>` : ""}<span><b>${errs}</b> ${T(errs === 1 ? "error" : "errors", "أخطاء")}</span>${secs != null ? `<span><b>${mmss(secs)}</b> ${T("on the case", "على القضية")}</span>` : ""}${promo ? `<span class="pr"><ic-upload></ic-upload>⁣ ${T("Promoted to", "تمت ترقيتك إلى")} <b>${esc(rankT(promo))}</b></span>` : ""}`;
       win.appendChild(d);
     }
     const bar = [...document.querySelectorAll("#m > .bar")].pop();
-    if (bar && !bar.querySelector(".dd-recb")) { const b = document.createElement("button"); b.type = "button"; b.className = "dd-recb"; b.textContent = T("🗄️ Detective Record", "🗄️ سجل المحقق"); b.onclick = () => openRec(n); bar.appendChild(b); }
+    if (bar && !bar.querySelector(".dd-recb")) { const b = document.createElement("button"); b.type = "button"; b.className = "dd-recb"; b.innerHTML = T("<ic-cabinet></ic-cabinet>⁣ Detective Record", "<ic-cabinet></ic-cabinet>⁣ سجل المحقق"); b.onclick = () => openRec(n); bar.appendChild(b); }
     // commendations
     if (errs === 0) award("clean");
     if (n >= 3 && hints === 0) award("solo");
@@ -129,7 +129,7 @@
     if (!el) { el = document.createElement("div"); el.id = "dd-cc"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); el.addEventListener("click", closeStamp); }
     el.innerHTML = `<div class="cc"><div class="tab">${esc(lvl(n))}</div><span class="ey">${T("Case", "القضية")} ${String(n + 1).padStart(2, "0")} ${T("of", "من")} 10</span><h3>${esc(caseName(n))}</h3>
       <div class="st">${score != null ? `<div><b>${score}%</b><small>${T("Investigation score", "درجة التحقيق")}</small></div>` : ""}<div><b>${errs}</b><small>${T("Errors recorded", "أخطاء مسجّلة")}</small></div>${secs != null ? `<div><b>${mmss(secs)}</b><small>${T("Time on case", "مدة العمل على القضية")}</small></div>` : ""}</div>
-      <div class="sk">🎯 ${T("Skill trained", "المهارة المكتسبة")}: <b>${esc(T(SK[n][0], SK[n][1]))}</b></div>
+      <div class="sk"><ic-target></ic-target>⁣ ${T("Skill trained", "المهارة المكتسبة")}: <b>${esc(T(SK[n][0], SK[n][1]))}</b></div>
       ${promo ? `<div class="pm"><small>${T("PROMOTED", "تمت الترقية")}</small><b>${esc(rankT(promo))}</b></div>` : ""}
       <div class="sp" aria-hidden="true"><span>${T("CASE CLOSED", "أُغلقت القضية")}</span></div><small class="sk2">${T("Click anywhere to continue", "انقر في أي مكان للمتابعة")}</small></div>`;
     el.className = ""; void el.offsetWidth; el.className = "on";
@@ -155,21 +155,21 @@
       const r = R.c[i], lk = isL(i), dn = !!S.done[i];
       const st = dn ? "dn" : lk ? "lk" : "op";
       const body = dn ? (r ? `<div class="m"><span><b>${r.s != null ? r.s + "%" : "–"}</b>${T("score", "الدرجة")}</span><span><b>${r.e}</b>${T("errors", "أخطاء")}</span><span><b>${mmss(r.t)}</b>${T("time", "الوقت")}</span></div>` : `<div class="m mu">${T("Solved before the record started", "حُلّت قبل بدء السجل")}</div>`)
-        : lk ? `<div class="m mu">🔒 ${esc(lockText(i))}</div>` : `<div class="m mu">▶ ${T("Open: continue this case", "مفتوحة: تابع هذه القضية")}</div>`;
-      return `<button type="button" class="f ${st}" ${lk ? "disabled" : ""} data-go="${i}" aria-label="${esc(lvl(i) + " · " + caseName(i))}"><span class="tb">${String(i + 1).padStart(2, "0")}</span><small>${esc(lvl(i))}</small><b>${esc(caseName(i))}</b><em>🎯 ${esc(T(SK[i][0], SK[i][1]))}</em>${body}${dn ? `<i class="sv">${T("SOLVED", "محلولة")}</i>` : ""}</button>`;
+        : lk ? `<div class="m mu"><ic-lock></ic-lock>⁣ ${esc(lockText(i))}</div>` : `<div class="m mu"><ic-play></ic-play>⁣ ${T("Open: continue this case", "مفتوحة: تابع هذه القضية")}</div>`;
+      return `<button type="button" class="f ${st}" ${lk ? "disabled" : ""} data-go="${i}" aria-label="${esc(lvl(i) + " · " + caseName(i))}"><span class="tb">${String(i + 1).padStart(2, "0")}</span><small>${esc(lvl(i))}</small><b>${esc(caseName(i))}</b><em><ic-target></ic-target>⁣ ${esc(T(SK[i][0], SK[i][1]))}</em>${body}${dn ? `<i class="sv">${T("SOLVED", "محلولة")}</i>` : ""}</button>`;
     }).join("");
-    const sk = s.skills.length ? s.skills.slice(0, 8).map(([d, p]) => `<div class="sb2"><span>${(typeof DE !== "undefined" && DE[d]) || "⭐"} ${esc(t2(d))}</span><i><u style="width:${p}%"></u></i><b>${p}%</b></div>`).join("")
+    const sk = s.skills.length ? s.skills.slice(0, 8).map(([d, p]) => `<div class="sb2"><span>${(typeof DE !== "undefined" && DE[d]) || "<ic-star></ic-star>⁣"} ${esc(t2(d))}</span><i><u style="width:${p}%"></u></i><b>${p}%</b></div>`).join("")
       : `<p class="mu">${T("Close your first case to see the skills you exercised.", "أغلق قضيتك الأولى لترى المهارات التي مارستها.")}</p>`;
-    const cms = CMK.map(k => { const c = CM[k], on = R.k.includes(k); return `<div class="cm ${on ? "on" : ""}"><span class="i" aria-hidden="true">${on ? c[0] : "🔒"}</span><span><b>${on ? esc(T(c[1], c[2])) : T("Hidden commendation", "وسام خفي")}</b><small>${esc(on ? T(c[3], c[4]) : T(c[5], c[6]))}</small></span></div>`; }).join("");
+    const cms = CMK.map(k => { const c = CM[k], on = R.k.includes(k); return `<div class="cm ${on ? "on" : ""}"><span class="i" aria-hidden="true">${on ? c[0] : "<ic-lock></ic-lock>⁣"}</span><span><b>${on ? esc(T(c[1], c[2])) : T("Hidden commendation", "وسام خفي")}</b><small>${esc(on ? T(c[3], c[4]) : T(c[5], c[6]))}</small></span></div>`; }).join("");
     const cred = all ? `<div class="cr"><canvas id="dd-cv" width="1200" height="675" role="img" aria-label="${T("Your Detective Credential", "بطاقة اعتماد المحقق")}"></canvas>
-        <div class="crf"><label for="dd-nm">${T("Name on the credential (optional, stays on this device)", "الاسم على البطاقة (اختياري، يبقى على هذا الجهاز)")}</label><input id="dd-nm" maxlength="40" value="${esc(R.nm)}" placeholder="${T("Your name", "اسمك")}" autocomplete="name"><button type="button" class="pri" id="dd-dl">⬇ ${T("Download credential (PNG)", "تنزيل البطاقة (PNG)")}</button></div></div>`
-      : `<div class="cr lkc"><span aria-hidden="true">📇</span><p><b>${T("Detective Credential", "بطاقة اعتماد المحقق")}</b><br>${T(`Close all 10 cases to issue your credential. ${s.done}/10 closed so far.`, `أغلق القضايا العشر لتصدر بطاقتك. أُغلقت ${s.done}/10 حتى الآن.`)}</p></div>`;
+        <div class="crf"><label for="dd-nm">${T("Name on the credential (optional, stays on this device)", "الاسم على البطاقة (اختياري، يبقى على هذا الجهاز)")}</label><input id="dd-nm" maxlength="40" value="${esc(R.nm)}" placeholder="${T("Your name", "اسمك")}" autocomplete="name"><button type="button" class="pri" id="dd-dl"><ic-download></ic-download>⁣ ${T("Download credential (PNG)", "تنزيل البطاقة (PNG)")}</button></div></div>`
+      : `<div class="cr lkc"><span aria-hidden="true"><ic-card></ic-card>⁣</span><p><b>${T("Detective Credential", "بطاقة اعتماد المحقق")}</b><br>${T(`Close all 10 cases to issue your credential. ${s.done}/10 closed so far.`, `أغلق القضايا العشر لتصدر بطاقتك. أُغلقت ${s.done}/10 حتى الآن.`)}</p></div>`;
     return `<div class="rc" role="dialog" aria-modal="true" aria-labelledby="dd-rt">
-      <div class="hd"><div><span class="ey">🗄️ ${T("DETECTIVE RECORD", "سجل المحقق")}</span><h2 id="dd-rt">${esc(rankT(rank()))}</h2></div><button type="button" class="x" data-close aria-label="${T("Close", "إغلاق")}">✕</button></div>
+      <div class="hd"><div><span class="ey"><ic-cabinet></ic-cabinet>⁣ ${T("DETECTIVE RECORD", "سجل المحقق")}</span><h2 id="dd-rt">${esc(rankT(rank()))}</h2></div><button type="button" class="x" data-close aria-label="${T("Close", "إغلاق")}">✕</button></div>
       <div class="kp"><div><b>${s.done}<small>/10</small></b><span>${T("Cases closed", "قضايا مغلقة")}</span></div><div><b>${bd}<small>/${bdn}</small></b><span>${T("Badges", "الشارات")}</span></div><div><b>${R.k.length}<small>/${CMK.length}</small></b><span>${T("Commendations", "الأوسمة")}</span></div><div><b>${s.avg != null ? s.avg + "%" : "–"}</b><span>${T("Average score", "متوسط الدرجة")}</span></div></div>
-      <h3>📁 ${T("Cases", "القضايا")}</h3><div class="fs">${files}</div>
-      <div class="two"><section><h3>📊 ${T("Skills exercised", "المهارات التي مارستها")}</h3>${sk}</section><section><h3>🎖️ ${T("Hidden commendations", "الأوسمة الخفية")}</h3><p class="mu sm">${T("Optional. They reward observation and never block progress.", "اختيارية، تكافئ الملاحظة ولا تعيق التقدم أبدًا.")}</p><div class="cms">${cms}</div></section></div>
-      <h3 id="dd-crh">📇 ${T("Detective Credential", "بطاقة اعتماد المحقق")}</h3>${cred}</div>`;
+      <h3><ic-folder></ic-folder>⁣ ${T("Cases", "القضايا")}</h3><div class="fs">${files}</div>
+      <div class="two"><section><h3><ic-bars></ic-bars>⁣ ${T("Skills exercised", "المهارات التي مارستها")}</h3>${sk}</section><section><h3><ic-award></ic-award>⁣ ${T("Hidden commendations", "الأوسمة الخفية")}</h3><p class="mu sm">${T("Optional. They reward observation and never block progress.", "اختيارية، تكافئ الملاحظة ولا تعيق التقدم أبدًا.")}</p><div class="cms">${cms}</div></section></div>
+      <h3 id="dd-crh"><ic-card></ic-card>⁣ ${T("Detective Credential", "بطاقة اعتماد المحقق")}</h3>${cred}</div>`;
   }
   function openRec(focusCase, toCred) {
     let el = document.getElementById("dd-rec");
@@ -271,7 +271,7 @@
   /* ---------- entry points: sidebar link, finale button ---------- */
   function upLink() {
     const a = document.getElementById("dd-recl"); if (!a) return;
-    a.querySelector("span").textContent = T("🗄️ Detective Record", "🗄️ سجل المحقق");
+    a.querySelector("span").innerHTML = T("<ic-cabinet></ic-cabinet>⁣ Detective Record", "<ic-cabinet></ic-cabinet>⁣ سجل المحقق");
     a.querySelector("b").textContent = `${S.done.filter(x => x).length}/10`;
   }
   function addLink() {
@@ -283,12 +283,12 @@
   }
   function finale() {
     const cta = document.querySelector("#m [data-fin] .fz-cta"); if (!cta || cta.querySelector(".dd-fcr")) return;
-    const b = document.createElement("button"); b.type = "button"; b.className = "fz-gh dd-fcr"; b.textContent = T("📇 YOUR DETECTIVE CREDENTIAL", "📇 بطاقة اعتماد المحقق");
+    const b = document.createElement("button"); b.type = "button"; b.className = "fz-gh dd-fcr"; b.innerHTML = T("<ic-card></ic-card>⁣ YOUR DETECTIVE CREDENTIAL", "<ic-card></ic-card>⁣ بطاقة اعتماد المحقق");
     b.onclick = () => openRec(null, true); cta.prepend(b);
   }
   addLink();
   new MutationObserver(finale).observe(document.getElementById("m"), { childList: true });
   finale();
-  addEventListener("hashchange", () => setTimeout(() => { upLink(); const f = document.querySelector(".dd-fcr"); if (f) f.textContent = T("📇 YOUR DETECTIVE CREDENTIAL", "📇 بطاقة اعتماد المحقق"); const r = document.querySelector("#m .dd-recb"); if (r) r.textContent = T("🗄️ Detective Record", "🗄️ سجل المحقق"); if (open) openRec(); }, 30));
+  addEventListener("hashchange", () => setTimeout(() => { upLink(); const f = document.querySelector(".dd-fcr"); if (f) f.innerHTML = T("<ic-card></ic-card>⁣ YOUR DETECTIVE CREDENTIAL", "<ic-card></ic-card>⁣ بطاقة اعتماد المحقق"); const r = document.querySelector("#m .dd-recb"); if (r) r.innerHTML = T("<ic-cabinet></ic-cabinet>⁣ Detective Record", "<ic-cabinet></ic-cabinet>⁣ سجل المحقق"); if (open) openRec(); }, 30));
   window.DDRecord = { open: openRec, close: closeRec };
 })();

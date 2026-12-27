@@ -354,7 +354,7 @@
       const rv = doc.getElementById("c1rv");
       if (rv && rv.className === "on") return;           // Case 01 has its own reveal (hooked below)
       setTimeout(() => {
-        const card = [...M.querySelectorAll(".card.pop, .c1ach")].find(c => /🏅/.test(c.textContent));
+        const card = [...M.querySelectorAll(".card.pop, .c1ach")].find(c => c.querySelector("ic-medal"));
         if (!card) return;
         if (!solvedNew) play("badge");
         ring(card, "rgba(242,184,75,.85)", 2);

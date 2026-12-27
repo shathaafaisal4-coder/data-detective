@@ -16,11 +16,11 @@ if (inside(out, launch) || inside(out, root)) { console.log("Refused: the releas
 if (existsSync(out)) { console.log("Refused: " + out + " already exists (nothing is overwritten)."); process.exit(2); }
 
 // files of the player experience, relative to the game folder
-const FILES = ["index.html", "leaderboard.html", "css/player-ui.css", "css/home.css", "js/home.js",
+const FILES = ["index.html", "leaderboard.html", "css/player-ui.css", "css/home.css", "js/home.js", "js/icons.js", "js/record.js", "js/fx.js", "css/premium.css",
   "js/player/isolate.js", "js/player/config.js", "js/player/rules.js", "js/player/core.js", "js/player/hooks.js", "js/player/views.js",
   "vendor/supabase/supabase.js", "vendor/supabase/LICENSE"];
 // files that must be unchanged from the published game (the game itself)
-const SAME = ["js/fx.js", "js/creator.js", "js/record.js", "js/lottie-data.js", "css/premium.css"];
+const SAME = ["js/creator.js", "js/lottie-data.js"];
 const sha = f => createHash("sha256").update(readFileSync(f)).digest("hex");
 
 for (const f of SAME) if (sha(join(root, f)) !== sha(join(launch, "game", f))) { console.log("Stopped: " + f + " differs from the published game. Check it before releasing."); process.exit(1); }

@@ -202,7 +202,7 @@ footer {
   max-width: 1240px; margin: 0 auto; padding: 18px 32px 32px;
   border-top: 2px dashed var(--dd-line); color: var(--dd-muted); font-weight: 500;
 }
-footer span::before { content: "💾"; margin-inline-end: 8px; }
+footer span::before { margin-inline-end: 8px; }
 
 /* ==========================================================================
    SHARED COMPONENTS
